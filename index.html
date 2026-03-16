@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="أكاديمية عايد الرسمية — اختبر مستواك في STEP واحصل على خطتك الدراسية المخصصة. دورة مكثفة احترافية للقبول الجامعي والابتعاث والتوظيف." />
+  <meta name="theme-color" content="#d4a843" />
+  <title>أكاديمية عايد | اختبار STEP 2026 — تحديد المستوى والدورة المكثفة</title>
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+  <style>
+    /* ---- Hero خاص ---- */
+    .hero-visual {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 420px;
+      height: 420px;
+      pointer-events: none;
+    }
+    .hero-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,67,0.12) 0%, transparent 70%);
+      border: 1px solid rgba(212,168,67,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      animation: rotateSlow 20s linear infinite;
+      position: relative;
+    }
+    .hero-orbit {
+      position: absolute;
+      inset: 20px;
+      border-radius: 50%;
+      border: 1px dashed rgba(212,168,67,0.15);
+      animation: rotateSlow 15s linear infinite reverse;
+    }
+    .hero-orbit-2 {
+      position: absolute;
+      inset: 50px;
+      border-radius: 50%;
+      border: 1px dashed rgba(212,168,67,0.1);
+      animation: rotateSlow 10s linear infinite;
+    }
+    @keyframes rotateSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ---- Bento Features ---- */
+    .feature-icon-box {
+      width: 50px; height: 50px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    /* ---- مسار قمع الإقناع ---- */
+    .funnel-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .funnel-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border-glass);
+    }
+    .funnel-step:last-child { border-bottom: none; }
+    .step-num {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: var(--bg-black);
+      flex-shrink: 0;
+      box-shadow: 0 0 15px var(--gold-glow);
+    }
+    .step-content h4 { font-size: 1rem; margin-bottom: 5px; }
+    .step-content p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ---- بطاقات الشهادات ---- */
+    .testimonial-card {
+      background: var(--bg-card2);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: var(--transition);
+    }
+    .testimonial-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-3px);
+    }
+    .testimonial-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .testimonial-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin: 12px 0;
+      font-style: italic;
+    }
+    .testimonial-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-white);
+    }
+    .testimonial-detail {
+      font-size: 0.78rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    /* ---- سكشن الخطط ---- */
+    .price-tag-orig {
+      font-size: 1rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+    .price-tag-offer {
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .price-currency {
+      font-size: 1rem;
+      color: var(--gold);
+      font-weight: 700;
+      -webkit-text-fill-color: var(--gold);
+    }
+    .price-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    /* ---- قسم STEP Info ---- */
+    .step-section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: var(--transition);
+    }
+    .step-section-card:hover { border-color: var(--border-gold); }
+    .step-section-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    /* ---- hero padding للهاتف ---- */
+    @media (max-width: 900px) {
+      .hero-visual { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hero-content { text-align: center; }
+      .hero-subtitle { margin: 0 auto 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- شاشة التحميل -->
+<div id="page-loader">
+  <div class="loader-logo">🎓 أكاديمية عايد</div>
+  <div class="loader-spinner"></div>
+</div>
+
+<!-- شريط التنقل -->
+<nav class="navbar" id="navbar">
+  <div style="display:flex;align-items:center;gap:12px;width:100%;max-width:1100px;margin:0 auto;">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🎓</div>
+      <div>
+        <div style="font-size:0.95rem;line-height:1">أكاديمية <span>عايد</span></div>
+        <div style="font-size:0.7rem;color:var(--text-muted);font-weight:400">الرسمية | STEP 2026</div>
+      </div>
+    </a>
+    <ul class="nav-links" style="margin-right:auto;margin-left:0">
+      <li><a href="#about">عن الأكاديمية</a></li>
+      <li><a href="#step-info">عن STEP</a></li>
+      <li><a href="#course">الدورة</a></li>
+      <li><a href="#testimonials">آراء الطلاب</a></li>
+      <li><a href="faq.html">الأسئلة الشائعة</a></li>
+    </ul>
+    <a href="level-test.html" class="btn btn-primary btn-sm btn-nav-cta">
+      🎯 ابدأ اختبار المستوى
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="القائمة">☰</button>
+  </div>
+</nav>
+
+<!-- القائمة المحمولة -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about">عن الأكاديمية</a>
+  <a href="#step-info">عن اختبار STEP</a>
+  <a href="#course">تفاصيل الدورة</a>
+  <a href="#testimonials">آراء الطلاب</a>
+  <a href="faq.html">الأسئلة الشائعة</a>
+  <a href="level-test.html" style="color:var(--gold);font-weight:700">🎯 ابدأ اختبار تحديد المستوى</a>
+</div>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <!-- عنصر بصري زخرفي -->
+  <div class="hero-visual">
+    <div class="hero-circle">
+      🎓
+      <div class="hero-orbit"></div>
+      <div class="hero-orbit-2"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        ✨ المنصة التعليمية الرائدة لاختبار STEP 2026
+      </div>
+
+      <h1 class="hero-title">
+        ارفع درجتك في<br />
+        <span class="gradient-text">اختبار STEP</span><br />
+        بخطة مدروسة ودقيقة
+      </h1>
+
+      <p class="hero-subtitle">
+        أول خطوة نحو القبول الجامعي أو الابتعاث أو التوظيف المرموق تبدأ
+        بمعرفة مستواك الحقيقي. اخضع لاختبار تحديد المستوى المجاني
+        وستحصل فوراً على تحليل دقيق وخطة دراسية مخصصة لك وحدك.
+      </p>
+
+      <div class="hero-cta">
+        <a href="level-test.html" class="btn btn-primary btn-lg btn-pulse">
+          🎯 ابدأ اختبار تحديد المستوى — مجاني
+        </a>
+        <a href="#about" class="btn btn-outline btn-lg">
+          تعرّف على الدورة ←
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="num" data-target="3200" data-suffix="+">0</span>
+          <div class="label">طالب استفاد</div>
+        </div>
+        <div class="hero-stat">
+          <span class="num" data-target="94" data-suffix="%">0</span>
+          <div class="label">نسبة نجاح الطلاب</div>
+        </div>
+        <div class="hero-stat">
+          <span class="num" data-target="7" data-suffix=" سنوات">0</span>
+          <div class="label">خبرة متخصصة</div>
+        </div>
+        <div class="hero-stat">
+          <span class="num" data-target="48" data-suffix=" س">0</span>
+          <div class="label">وقت التسليم</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- قسم: الإحصائيات البارزة -->
+<section class="section-sm" style="background:var(--bg-dark);border-top:1px solid var(--border-gold);border-bottom:1px solid var(--border-gold)">
+  <div class="container">
+    <div class="grid grid-4">
+      <div class="stat-box animate-on-scroll">
+        <span class="stat-number" data-target="250" data-suffix="+">0</span>
+        <div class="stat-label">سؤال في بنك الأسئلة</div>
+      </div>
+      <div class="stat-box animate-on-scroll">
+        <span class="stat-number" data-target="4">0</span>
+        <div class="stat-label">أقسام اختبار STEP</div>
+      </div>
+      <div class="stat-box animate-on-scroll">
+        <span class="stat-number" data-target="100" data-suffix="%">0</span>
+        <div class="stat-label">محاكاة للاختبار الحقيقي</div>
+      </div>
+      <div class="stat-box animate-on-scroll">
+        <span class="stat-number" data-target="0" data-suffix=" ريال">0</span>
+        <div class="stat-label">تكلفة الاختبار التقييمي</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- قسم: كيف تعمل المنصة -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">⚡ رحلتك من الاختبار للنجاح</div>
+      <h2 class="section-title">ثلاث خطوات لتحقيق هدفك</h2>
+      <div class="gold-divider"></div>
+      <p class="section-desc mt-2">منصة مصممة لتحويل نقاط ضعفك إلى نقاط قوة</p>
+    </div>
+
+    <div class="grid grid-3" style="gap:24px">
+      <div class="card card-gold animate-on-scroll" style="text-align:center">
+        <div style="font-size:3rem;margin-bottom:16px">🎯</div>
+        <div class="section-badge" style="margin:0 auto 12px">الخطوة الأولى</div>
+        <h3 style="margin-bottom:10px">اختبر مستواك مجاناً</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.8">
+          20 سؤالاً متقدماً يحاكي اختبار STEP الحقيقي بدقة عالية. يغطي الاستيعاب القرائي، التراكيب، المفردات، وفهم المسموع.
+        </p>
+      </div>
+
+      <div class="card animate-on-scroll" style="text-align:center;animation-delay:0.1s">
+        <div style="font-size:3rem;margin-bottom:16px">📊</div>
+        <div class="section-badge" style="margin:0 auto 12px">الخطوة الثانية</div>
+        <h3 style="margin-bottom:10px">تحليل معمق ودقيق</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.8">
+          احصل فوراً على تقرير تفصيلي يكشف مواطن القوة والضعف في كل قسم، مع خطة دراسية يومية مخصصة قابلة للتنزيل كـ PDF.
+        </p>
+      </div>
+
+      <div class="card animate-on-scroll" style="text-align:center;animation-delay:0.2s">
+        <div style="font-size:3rem;margin-bottom:16px">🚀</div>
+        <div class="section-badge" style="margin:0 auto 12px">الخطوة الثالثة</div>
+        <h3 style="margin-bottom:10px">انضم للدورة المكثفة</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.8">
+          دورة مكثفة مصممة بدقة لرفع درجتك في أسرع وقت ممكن، مع تدريب مباشر على أسئلة قياس ونماذج STEP الحقيقية.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- قسم: مميزات المنصة (Bento Grid) -->
+<section class="section" style="background:var(--bg-dark)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">💎 لماذا أكاديمية عايد؟</div>
+      <h2 class="section-title">كل ما تحتاجه في <span class="highlight">منصة واحدة</span></h2>
+      <div class="gold-divider"></div>
+    </div>
+
+    <div class="bento-grid animate-on-scroll">
+      <!-- بطاقة كبيرة -->
+      <div class="card card-gold bento-wide">
+        <div style="display:flex;align-items:flex-start;gap:20px">
+          <div class="feature-icon-box" style="background:rgba(212,168,67,0.12)">🧠</div>
+          <div>
+            <h3 style="margin-bottom:8px">تكتيكة "اسما" الحصرية</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.8">
+              تقنية قراءة هجومية فريدة من نوعها تمكنك من حل أسئلة الاستيعاب القرائي
+              بضعف السرعة المعتادة. أ: أول سطر — س: الكلمات المفتاحية —
+              م: مكان الإجابة — أ: استبعاد الخيارات. ستتقنها في أول جلسة.
+            </p>
+            <div class="d-flex gap-1 flex-wrap mt-2">
+              <span class="badge badge-gold">وفر 40% من وقت القراءة</span>
+              <span class="badge badge-green">حصري في أكاديمية عايد</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="feature-icon-box" style="background:rgba(59,130,246,0.1);font-size:1.4rem">📱</div>
+        <h3 style="font-size:1rem;margin-bottom:8px">متوافق مع الجوال</h3>
+        <p style="font-size:0.82rem;color:var(--text-muted);line-height:1.7">
+          ادرس من أي مكان وعلى أي جهاز. المنصة مصممة أولاً للهواتف المحمولة.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="feature-icon-box" style="background:rgba(139,92,246,0.1);font-size:1.4rem">📄</div>
+        <h3 style="font-size:1rem;margin-bottom:8px">خطة PDF مخصصة</h3>
+        <p style="font-size:0.82rem;color:var(--text-muted);line-height:1.7">
+          نزّل خطتك الدراسية كملف PDF متكامل بعد إتمام الاختبار مباشرة.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="feature-icon-box" style="background:rgba(16,185,129,0.1);font-size:1.4rem">⏱</div>
+        <h3 style="font-size:1rem;margin-bottom:8px">مؤقت زمني تدريبي</h3>
+        <p style="font-size:0.82rem;color:var(--text-muted);line-height:1.7">
+          تدرّب على إدارة الوقت مع مؤقت الاختبار المدمج لمحاكاة ضغط الاختبار الحقيقي.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="feature-icon-box" style="background:rgba(239,68,68,0.1);font-size:1.4rem">🎯</div>
+        <h3 style="font-size:1rem;margin-bottom:8px">250+ سؤال متقدم</h3>
+        <p style="font-size:0.82rem;color:var(--text-muted);line-height:1.7">
+          بنك أسئلة ضخم يحاكي STEP بدقة عالية مع تشتيتات قوية لكشف الفهم الحقيقي.
+        </p>
+      </div>
+
+      <div class="card card-gold bento-wide">
+        <div style="display:flex;align-items:flex-start;gap:20px">
+          <div class="feature-icon-box" style="background:rgba(212,168,67,0.12)">🏆</div>
+          <div>
+            <h3 style="margin-bottom:8px">محاكاة دقيقة لاختبار STEP الرسمي</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.8">
+              أسئلتنا مستوحاة من بنية STEP الحقيقية: الاستيعاب القرائي (40%)، التراكيب (30%)، 
+              المفردات (15%)، وفهم المسموع (15%). كل اختبار يختار 20 سؤالاً عشوائياً من 
+              بنك متجدد لضمان عدم التكرار ونزاهة التقييم.
+            </p>
+            <div class="d-flex gap-1 flex-wrap mt-2">
+              <span class="badge badge-gold">مطابق لنسب STEP</span>
+              <span class="badge badge-blue">توزيع عشوائي</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- قسم: عن اختبار STEP -->
+<section class="section" id="step-info">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">📋 ما هو اختبار STEP؟</div>
+      <h2 class="section-title">كل ما تحتاج معرفته عن <span class="highlight">اختبار قياس</span></h2>
+      <div class="gold-divider"></div>
+      <p class="section-desc mt-2">
+        اختبار كفايات اللغة الإنجليزية (STEP) هو الاختبار الوطني المعتمد في المملكة العربية السعودية
+      </p>
+    </div>
+
+    <div class="grid grid-2" style="gap:24px;margin-bottom:40px">
+      <div class="animate-on-scroll">
+        <h3 style="margin-bottom:20px;font-size:1.1rem;color:var(--gold)">🎓 من يحتاج اختبار STEP؟</h3>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;gap:12px;align-items:center;padding:12px 16px;background:var(--bg-card);border-radius:var(--radius-md);border:1px solid var(--border-glass)">
+            <span style="font-size:1.3rem">🏛</span>
+            <div>
+              <div style="font-weight:600;font-size:0.92rem">القبول الجامعي</div>
+              <div style="font-size:0.8rem;color:var(--text-muted)">معيار لجامعات معتمدة في المملكة</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;padding:12px 16px;background:var(--bg-card);border-radius:var(--radius-md);border:1px solid var(--border-glass)">
+            <span style="font-size:1.3rem">✈️</span>
+            <div>
+              <div style="font-weight:600;font-size:0.92rem">برامج الابتعاث</div>
+              <div style="font-size:0.8rem;color:var(--text-muted)">مطلوب للابتعاث الدراسي الخارجي</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;padding:12px 16px;background:var(--bg-card);border-radius:var(--radius-md);border:1px solid var(--border-glass)">
+            <span style="font-size:1.3rem">💼</span>
+            <div>
+              <div style="font-weight:600;font-size:0.92rem">التوظيف المرموق</div>
+              <div style="font-size:0.8rem;color:var(--text-muted)">شرط في كثير من فرص العمل الحكومية والخاصة</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;padding:12px 16px;background:var(--bg-card);border-radius:var(--radius-md);border:1px solid var(--border-glass)">
+            <span style="font-size:1.3rem">🎓</span>
+            <div>
+              <div style="font-weight:600;font-size:0.92rem">الإعفاء الأكاديمي</div>
+              <div style="font-size:0.8rem;color:var(--text-muted)">درجة مرتفعة تعفيك من مواد اللغة في الجامعة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="animate-on-scroll" style="animation-delay:0.1s">
+        <h3 style="margin-bottom:20px;font-size:1.1rem;color:var(--gold)">📊 هيكل الاختبار الرسمي</h3>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="step-section-card">
+            <div class="step-section-icon">📖</div>
+            <div>
+              <div style="font-weight:700;margin-bottom:3px">الاستيعاب القرائي <span class="badge badge-gold" style="font-size:0.72rem">40%</span></div>
+              <div style="font-size:0.8rem;color:var(--text-muted)">نصوص أكاديمية وعامة — استخراج الأفكار والاستنتاج</div>
+            </div>
+          </div>
+          <div class="step-section-card">
+            <div class="step-section-icon">✍️</div>
+            <div>
+              <div style="font-weight:700;margin-bottom:3px">التراكيب النحوية <span class="badge badge-gold" style="font-size:0.72rem">30%</span></div>
+              <div style="font-size:0.8rem;color:var(--text-muted)">قواعد متقدمة — توافق الفاعل والفعل والأزمنة</div>
+            </div>
+          </div>
+          <div class="step-section-card">
+            <div class="step-section-icon">📚</div>
+            <div>
+              <div style="font-weight:700;margin-bottom:3px">المفردات <span class="badge badge-gold" style="font-size:0.72rem">15%</span></div>
+              <div style="font-size:0.8rem;color:var(--text-muted)">مصطلحات أكاديمية وسياقية — مترادفات وأضداد</div>
+            </div>
+          </div>
+          <div class="step-section-card">
+            <div class="step-section-icon">🎧</div>
+            <div>
+              <div style="font-weight:700;margin-bottom:3px">فهم المسموع <span class="badge badge-gold" style="font-size:0.72rem">15%</span></div>
+              <div style="font-size:0.8rem;color:var(--text-muted)">محادثات ونقاشات أكاديمية — التعابير الاصطلاحية</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- تكتيكة اسما -->
+    <div class="card card-gold animate-on-scroll" style="max-width:800px;margin:0 auto">
+      <div style="text-align:center;margin-bottom:24px">
+        <div class="section-badge" style="margin:0 auto 10px">🧠 حصري في أكاديمية عايد</div>
+        <h3 style="font-size:1.3rem">تكتيكة "اسما" للاستيعاب القرائي</h3>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-top:8px">حل أي سؤال في 90 ثانية أو أقل</p>
+      </div>
+      <div class="grid grid-4" style="gap:12px">
+        <div style="text-align:center;padding:16px;background:rgba(212,168,67,0.06);border-radius:var(--radius-md);border:1px solid var(--border-gold)">
+          <div style="font-size:2rem;font-weight:900;color:var(--gold);line-height:1">أ</div>
+          <div style="font-weight:700;margin:8px 0 4px;font-size:0.9rem">أول سطر</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.6">اقرأ أول سطر فقط من كل فقرة لتحديد الموضوع</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:rgba(212,168,67,0.06);border-radius:var(--radius-md);border:1px solid var(--border-gold)">
+          <div style="font-size:2rem;font-weight:900;color:var(--gold);line-height:1">س</div>
+          <div style="font-weight:700;margin:8px 0 4px;font-size:0.9rem">سؤال</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.6">حدّد الكلمات المفتاحية في السؤال</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:rgba(212,168,67,0.06);border-radius:var(--radius-md);border:1px solid var(--border-gold)">
+          <div style="font-size:2rem;font-weight:900;color:var(--gold);line-height:1">م</div>
+          <div style="font-weight:700;margin:8px 0 4px;font-size:0.9rem">مكان الإجابة</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.6">امسح النص بصرياً للعثور على الكلمات الدلالية</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:rgba(212,168,67,0.06);border-radius:var(--radius-md);border:1px solid var(--border-gold)">
+          <div style="font-size:2rem;font-weight:900;color:var(--gold);line-height:1">أ</div>
+          <div style="font-weight:700;margin:8px 0 4px;font-size:0.9rem">استبعاد</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.6">5 ثوانٍ لاستبعاد الخيارات غير المنطقية</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- قسم: الدورة المكثفة (مخفي السعر) -->
+<section class="section" id="course" style="background:var(--bg-dark)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">🎓 الدورة المكثفة 2026</div>
+      <h2 class="section-title">برنامج تدريبي <span class="highlight">متكامل ومركّز</span></h2>
+      <div class="gold-divider"></div>
+      <p class="section-desc mt-2">
+        لمعرفة رسوم الدورة ومزاياك الكاملة، ابدأ باختبار تحديد المستوى أولاً
+      </p>
+    </div>
+
+    <div class="grid grid-3" style="gap:20px">
+      <div class="card animate-on-scroll">
+        <div style="font-size:2rem;margin-bottom:12px">📚</div>
+        <h4 style="margin-bottom:8px">محتوى شامل</h4>
+        <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7">
+          تغطية كاملة لجميع أقسام STEP مع تفسير مفصل لكل قاعدة واستراتيجية
+        </p>
+      </div>
+      <div class="card animate-on-scroll" style="animation-delay:0.1s">
+        <div style="font-size:2rem;margin-bottom:12px">🎯</div>
+        <h4 style="margin-bottom:8px">تدريب على أسئلة قياس</h4>
+        <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7">
+          نماذج حقيقية من اختبارات قياس السابقة مع شرح تفصيلي لأسلوب الإجابة
+        </p>
+      </div>
+      <div class="card animate-on-scroll" style="animation-delay:0.2s">
+        <div style="font-size:2rem;margin-bottom:12px">⚡</div>
+        <h4 style="margin-bottom:8px">استراتيجيات الوقت</h4>
+        <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7">
+          تدريب عملي على إدارة وقت الاختبار للحصول على أقصى درجة في المدة المحددة
+        </p>
+      </div>
+      <div class="card animate-on-scroll" style="animation-delay:0.3s">
+        <div style="font-size:2rem;margin-bottom:12px">🔄</div>
+        <h4 style="margin-bottom:8px">تحديث مستمر</h4>
+        <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7">
+          يتم تحديث المحتوى بشكل منتظم لمواكبة أحدث إصدارات وتوجهات اختبار STEP
+        </p>
+      </div>
+      <div class="card animate-on-scroll" style="animation-delay:0.4s">
+        <div style="font-size:2rem;margin-bottom:12px">💬</div>
+        <h4 style="margin-bottom:8px">دعم مباشر</h4>
+        <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7">
+          تواصل مباشر مع فريق الأكاديمية للإجابة على استفساراتك وتتبع تقدمك
+        </p>
+      </div>
+      <div class="card animate-on-scroll" style="animation-delay:0.5s">
+        <div style="font-size:2rem;margin-bottom:12px">📜</div>
+        <h4 style="margin-bottom:8px">شهادة إتمام</h4>
+        <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7">
+          شهادة رسمية معتمدة من أكاديمية عايد عند إتمام الدورة بنجاح
+        </p>
+      </div>
+    </div>
+
+    <!-- CTA مخفي السعر -->
+    <div style="text-align:center;margin-top:50px" class="animate-on-scroll">
+      <div class="card card-gold" style="max-width:500px;margin:0 auto;padding:36px">
+        <div style="font-size:2.5rem;margin-bottom:12px">🔓</div>
+        <h3 style="margin-bottom:10px">اكشف رسوم الدورة المخفضة</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.8;margin-bottom:24px">
+          أجرِ اختبار تحديد مستواك المجاني أولاً، وستظهر لك رسوم الدورة 
+          المخفضة الخاصة بك بعد الاطلاع على نتيجتك وخطتك الدراسية المخصصة
+        </p>
+        <a href="level-test.html" class="btn btn-primary btn-full btn-pulse">
+          🎯 ابدأ الاختبار المجاني الآن
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- قسم: مسار الإقناع -->
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="gap:40px;align-items:center">
+      <div class="animate-on-scroll">
+        <div class="section-badge">🗺 رحلتك معنا</div>
+        <h2 class="section-title" style="margin-top:12px">من الاختبار<br />إلى <span class="highlight">النتيجة المبهرة</span></h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.8;margin:16px 0 28px">
+          نهجنا مبني على إثبات القيمة الحقيقية قبل أي التزام مالي. 
+          اختبر، تعلّم من تحليلك، ثم قرّر.
+        </p>
+        <div class="funnel-steps">
+          <div class="funnel-step">
+            <div class="step-num">١</div>
+            <div class="step-content">
+              <h4>اختبار تحديد المستوى المجاني</h4>
+              <p>20 سؤالاً متقدماً في 30 دقيقة — بلا التزام وبلا تكلفة</p>
+            </div>
+          </div>
+          <div class="funnel-step">
+            <div class="step-num">٢</div>
+            <div class="step-content">
+              <h4>تحليل نتيجتك التفصيلي</h4>
+              <p>تقرير بالنسب المئوية لكل قسم وتحديد نقاط الضعف بدقة</p>
+            </div>
+          </div>
+          <div class="funnel-step">
+            <div class="step-num">٣</div>
+            <div class="step-content">
+              <h4>خطتك الدراسية المخصصة (PDF)</h4>
+              <p>جدول يومي وأسبوعي مصمم خصيصاً لمستواك وساعاتك المتاحة</p>
+            </div>
+          </div>
+          <div class="funnel-step">
+            <div class="step-num">٤</div>
+            <div class="step-content">
+              <h4>التسجيل في الدورة المكثفة</h4>
+              <p>انضم الآن بسعر مخصوم يُكشف فقط بعد إتمام الاختبار</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="animate-on-scroll" style="animation-delay:0.15s">
+        <div class="card card-gold" style="text-align:center;padding:40px 32px">
+          <div style="font-size:4rem;margin-bottom:16px">🎓</div>
+          <h3 style="font-size:1.4rem;margin-bottom:12px">ابدأ رحلتك اليوم</h3>
+          <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.8;margin-bottom:28px">
+            أكثر من 3200 طالب استفادوا من منهجنا وحققوا درجاتهم المستهدفة في STEP
+          </p>
+          <div style="background:rgba(212,168,67,0.08);border-radius:var(--radius-md);padding:16px;margin-bottom:24px">
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px">متوسط تحسين الدرجات</div>
+            <div style="font-size:2rem;font-weight:900;color:var(--gold)">+28 درجة</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">خلال دورة مكثفة واحدة</div>
+          </div>
+          <a href="level-test.html" class="btn btn-primary btn-full btn-lg">
+            🚀 ابدأ الآن — مجاناً
+          </a>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:12px">
+            لا يُطلب رقم بطاقة ائتمان • التسجيل في دقيقتين
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- قسم: شهادات الطلاب -->
+<section class="section" id="testimonials" style="background:var(--bg-dark)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">⭐ قصص النجاح</div>
+      <h2 class="section-title">طلاب <span class="highlight">حققوا أهدافهم</span></h2>
+      <div class="gold-divider"></div>
+    </div>
+
+    <div class="grid grid-3" style="gap:20px">
+      <div class="testimonial-card animate-on-scroll">
+        <div class="d-flex align-center gap-1">
+          <div class="testimonial-avatar">🧑</div>
+          <div>
+            <div class="testimonial-name">محمد العتيبي</div>
+            <div class="testimonial-detail">الرياض — قبول جامعي ✅</div>
+          </div>
+        </div>
+        <div class="stars mt-2">★★★★★</div>
+        <p class="testimonial-text">
+          "كنت أفشل في قسم الاستيعاب القرائي باستمرار. بعد تعلّم تكتيكة اسما، أصبحت 
+          أحل الأسئلة بثقة وبوقت أقل بكثير. رفعت درجتي 32 نقطة في شهر واحد!"
+        </p>
+        <div class="d-flex gap-1">
+          <span class="badge badge-gold">+32 نقطة</span>
+          <span class="badge badge-green">قُبل في جامعة الملك سعود</span>
+        </div>
+      </div>
+
+      <div class="testimonial-card animate-on-scroll" style="animation-delay:0.1s">
+        <div class="d-flex align-center gap-1">
+          <div class="testimonial-avatar">👩</div>
+          <div>
+            <div class="testimonial-name">نورة السبيعي</div>
+            <div class="testimonial-detail">جدة — ابتعاث خارجي ✅</div>
+          </div>
+        </div>
+        <div class="stars mt-2">★★★★★</div>
+        <p class="testimonial-text">
+          "أكاديمية عايد غيّرت نظرتي لاختبار STEP. الخطة الدراسية المخصصة بعد الاختبار 
+          كانت دقيقة جداً وتعالج نقاط ضعفي الحقيقية. انبعثت لكندا بفضل درجتي الجديدة."
+        </p>
+        <div class="d-flex gap-1">
+          <span class="badge badge-gold">+41 نقطة</span>
+          <span class="badge badge-blue">مبتعثة لكندا</span>
+        </div>
+      </div>
+
+      <div class="testimonial-card animate-on-scroll" style="animation-delay:0.2s">
+        <div class="d-flex align-center gap-1">
+          <div class="testimonial-avatar">🧑</div>
+          <div>
+            <div class="testimonial-name">فيصل الزهراني</div>
+            <div class="testimonial-detail">الدمام — توظيف ✅</div>
+          </div>
+        </div>
+        <div class="stars mt-2">★★★★★</div>
+        <p class="testimonial-text">
+          "التحليل التفصيلي بعد الاختبار كان صادماً — كشف أنني أهدر وقتاً كثيراً في 
+          القواعد البسيطة. ركّزت على نقاط ضعفي وحصلت على درجة تؤهلني للوظيفة التي كنت أحلم بها."
+        </p>
+        <div class="d-flex gap-1">
+          <span class="badge badge-gold">+27 نقطة</span>
+          <span class="badge badge-green">حصل على وظيفته المستهدفة</span>
+        </div>
+      </div>
+
+      <div class="testimonial-card animate-on-scroll" style="animation-delay:0.3s">
+        <div class="d-flex align-center gap-1">
+          <div class="testimonial-avatar">👩</div>
+          <div>
+            <div class="testimonial-name">هند الشمري</div>
+            <div class="testimonial-detail">تبوك — إعفاء أكاديمي ✅</div>
+          </div>
+        </div>
+        <div class="stars mt-2">★★★★★</div>
+        <p class="testimonial-text">
+          "خطة الـ PDF التي نزّلتها بعد الاختبار كانت دقيقة ومحفزة. تابعتها يوماً بيوم 
+          وحصلت على درجة إعفتني من مادتين في الجامعة. استثمار يستحق كل ريال."
+        </p>
+        <div class="d-flex gap-1">
+          <span class="badge badge-gold">+35 نقطة</span>
+          <span class="badge badge-blue">إعفاء من مادتين</span>
+        </div>
+      </div>
+
+      <div class="testimonial-card animate-on-scroll" style="animation-delay:0.4s">
+        <div class="d-flex align-center gap-1">
+          <div class="testimonial-avatar">🧑</div>
+          <div>
+            <div class="testimonial-name">عبدالله القحطاني</div>
+            <div class="testimonial-detail">مكة المكرمة — قبول دراسات عليا ✅</div>
+          </div>
+        </div>
+        <div class="stars mt-2">★★★★★</div>
+        <p class="testimonial-text">
+          "المنصة تجربة فريدة — الاختبار يعكس الاختبار الحقيقي تماماً. شعرت بالفرق 
+          يوم الاختبار الرسمي. حققت درجة قبولي في برنامج الدراسات العليا التي كنت أسعى إليه."
+        </p>
+        <div class="d-flex gap-1">
+          <span class="badge badge-gold">+38 نقطة</span>
+          <span class="badge badge-green">قُبل في دراسات عليا</span>
+        </div>
+      </div>
+
+      <div class="testimonial-card animate-on-scroll" style="animation-delay:0.5s">
+        <div class="d-flex align-center gap-1">
+          <div class="testimonial-avatar">👩</div>
+          <div>
+            <div class="testimonial-name">ريم البقمي</div>
+            <div class="testimonial-detail">أبها — ابتعاث ✅</div>
+          </div>
+        </div>
+        <div class="stars mt-2">★★★★★</div>
+        <p class="testimonial-text">
+          "لم أصدق أن اختباراً مجانياً يمكنه إعطاءني تحليلاً بهذا المستوى من الدقة. 
+          الأكاديمية صادقة وشفافة والنتائج تتكلم عن نفسها."
+        </p>
+        <div class="d-flex gap-1">
+          <span class="badge badge-gold">+29 نقطة</span>
+          <span class="badge badge-blue">مبتعثة لأستراليا</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:40px" class="animate-on-scroll">
+      <a href="testimonials.html" class="btn btn-outline">
+        اطّلع على المزيد من قصص النجاح ←
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- قسم: الأسئلة الشائعة -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">❓ الأسئلة الشائعة</div>
+      <h2 class="section-title">إجابات لأهم <span class="highlight">تساؤلاتك</span></h2>
+      <div class="gold-divider"></div>
+    </div>
+
+    <div style="max-width:700px;margin:0 auto">
+      <div class="accordion-item animate-on-scroll">
+        <div class="accordion-header">
+          <span>هل اختبار تحديد المستوى مجاني فعلاً؟</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            نعم، اختبار تحديد المستوى مجاني بالكامل دون أي شرط مسبق. ستحصل على التحليل التفصيلي والخطة الدراسية المخصصة فور إنهاء الاختبار مباشرة.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item animate-on-scroll">
+        <div class="accordion-header">
+          <span>كم يستغرق اختبار تحديد المستوى؟</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            الاختبار يتضمن 20 سؤالاً، والوقت المقدر للإنجاز بين 20 إلى 30 دقيقة. يمكنك أخذ وقتك دون ضغط، وهناك مؤقت اختياري للتدرب على إدارة الوقت.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item animate-on-scroll">
+        <div class="accordion-header">
+          <span>هل الاختبار يشبه STEP الحقيقي؟</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            نعم، صممنا الاختبار ليحاكي بنية STEP الفعلية بنفس النسب والتوزيع: 40% استيعاب قرائي، 30% تراكيب نحوية، 15% مفردات، 15% فهم المسموع. الأسئلة بمستوى صعوبة مشابه للاختبار الرسمي مع مشتتات قوية.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item animate-on-scroll">
+        <div class="accordion-header">
+          <span>ما هي تكتيكة "اسما" وكيف تساعدني؟</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            تكتيكة "اسما" هي استراتيجية قراءة هجومية حصرية طوّرتها أكاديمية عايد. تمكّنك من حل أسئلة الاستيعاب القرائي بسرعة ضعفية دون قراءة النص كاملاً. اختصارها: أول سطر — سؤال — مكان الإجابة — استبعاد. يتعلمها الطلاب في أول جلسة من الدورة المكثفة.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item animate-on-scroll">
+        <div class="accordion-header">
+          <span>كيف أسجّل في الدورة المكثفة بعد الاختبار؟</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            بعد إنهاء الاختبار والاطلاع على نتيجتك وخطتك الدراسية، ستظهر لك رسوم الدورة المخفضة وزر التسجيل. عملية التسجيل سريعة وبسيطة عبر إيصال تحويل بنكي إلى حساب الأكاديمية. يتواصل معك الفريق خلال 24 ساعة لتأكيد التسجيل.
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:24px">
+        <a href="faq.html" class="btn btn-ghost">
+          عرض جميع الأسئلة الشائعة ←
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="section" style="background:linear-gradient(135deg,rgba(212,168,67,0.06),rgba(212,168,67,0.02));border-top:1px solid var(--border-gold)">
+  <div class="container" style="text-align:center">
+    <div class="animate-on-scroll">
+      <div style="font-size:3rem;margin-bottom:16px">🎯</div>
+      <h2 class="section-title">وقتك أثمن من أن تضيّعه<br /><span class="highlight">ابدأ الآن واحصل على خطتك</span></h2>
+      <p style="color:var(--text-muted);max-width:500px;margin:16px auto 36px;font-size:0.95rem;line-height:1.8">
+        كل يوم تؤجل فيه هو يوم أقل في التحضير. اختبر مستواك الآن وستعرف تحديداً 
+        ما الذي تحتاج لتركيز جهدك عليه.
+      </p>
+      <a href="level-test.html" class="btn btn-primary btn-lg btn-pulse">
+        🚀 ابدأ اختبار تحديد المستوى المجاني
+      </a>
+      <div style="font-size:0.8rem;color:var(--text-muted);margin-top:14px">
+        ✅ مجاني 100% &nbsp;&nbsp; ✅ بدون تسجيل مسبق &nbsp;&nbsp; ✅ نتيجة فورية
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- التذييل -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:12px">
+          <div class="logo-icon">🎓</div>
+          <div>
+            <div style="font-size:1rem">أكاديمية <span style="color:var(--gold)">عايد</span> الرسمية</div>
+          </div>
+        </div>
+        <p>
+          منصة تعليمية متخصصة في إعداد الطلاب لاختبار كفايات اللغة الإنجليزية (STEP) 
+          للقبول الجامعي والابتعاث والتوظيف في المملكة العربية السعودية.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">روابط سريعة</div>
+        <ul class="footer-links">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="level-test.html">اختبار تحديد المستوى</a></li>
+          <li><a href="course-content.html">محتوى الدورة</a></li>
+          <li><a href="testimonials.html">قصص النجاح</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">الدعم والمساعدة</div>
+        <ul class="footer-links">
+          <li><a href="faq.html">الأسئلة الشائعة</a></li>
+          <li><a href="register.html">كيفية التسجيل</a></li>
+          <li><a href="https://t.me/Ayed_Academy_2026" target="_blank" rel="noopener">تيليجرام الأكاديمية</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">القانونية</div>
+        <ul class="footer-links">
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="terms.html">الشروط والأحكام</a></li>
+          <li><a href="refund.html">سياسة الاسترداد</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 أكاديمية عايد الرسمية — جميع الحقوق محفوظة</div>
+      <div>
+        <a href="https://t.me/Ayed_Academy_2026" target="_blank" rel="noopener" style="color:var(--text-muted)">
+          📱 تيليجرام: @Ayed_Academy_2026
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- المساعد العائم -->
+<div id="floating-assistant">
+  <button class="fab-btn" id="fab-btn" aria-label="المساعد الرسمي للتسجيل">🎓</button>
+  <div class="fab-panel" id="fab-panel">
+    <div class="fab-panel-header">
+      <span class="icon">🤝</span>
+      <div>
+        <div class="fab-panel-title">المساعد الرسمي</div>
+        <div class="fab-panel-subtitle">خدمة تسجيل أكاديمية عايد</div>
+      </div>
+    </div>
+    <div class="fab-links">
+      <a href="level-test.html" class="fab-link">🎯 ابدأ اختبار تحديد المستوى</a>
+      <a href="faq.html" class="fab-link">❓ الأسئلة الشائعة</a>
+      <a href="course-content.html" class="fab-link">📚 محتوى الدورة</a>
+      <a href="register.html" class="fab-link">✍️ كيفية التسجيل والدفع</a>
+      <a href="https://t.me/Ayed_Academy_2026" target="_blank" rel="noopener" class="fab-link">💬 تواصل عبر تيليجرام</a>
+    </div>
+    <a href="level-test.html" class="btn btn-primary btn-sm btn-full">
+      🚀 ابدأ الاختبار المجاني
+    </a>
+  </div>
+</div>
+
+<!-- إشعارات الثقة -->
+<div id="trust-toast"></div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

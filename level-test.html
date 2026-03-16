@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="اختبار تحديد مستوى STEP — أكاديمية عايد الرسمية. 20 سؤالاً متقدماً محاكياً للاختبار الحقيقي." />
+  <title>اختبار تحديد المستوى | أكاديمية عايد — STEP 2026</title>
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    /* ---- صفحة الاختبار ---- */
+    body { background: var(--bg-black); }
+
+    .test-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* شريط التقدم العلوي الثابت */
+    .top-progress {
+      position: fixed;
+      top: 0; right: 0; left: 0;
+      z-index: 999;
+      background: var(--bg-dark);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 10px 20px;
+    }
+    .top-progress-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .top-progress-logo {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .top-progress-bar-wrap {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border-radius: 100px;
+      height: 6px;
+    }
+    .top-progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+      border-radius: 100px;
+      transition: width 0.5s ease;
+      width: 0%;
+    }
+    .top-progress-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* مراحل الاختبار */
+    .phase { display: none; }
+    .phase.active { display: flex; flex-direction: column; }
+
+    /* مرحلة المعلومات */
+    #phase-info {
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+    }
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-xl);
+      padding: 44px 40px;
+      max-width: 580px;
+      width: 100%;
+      box-shadow: var(--shadow-gold);
+    }
+
+    /* مرحلة الاختبار */
+    #phase-test {
+      padding-top: 70px;
+      flex: 1;
+    }
+    .test-body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 30px 20px 80px;
+    }
+
+    /* بطاقة السؤال */
+    .question-card {
+      background: var(--bg-card2);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      margin-bottom: 20px;
+      transition: var(--transition);
+    }
+    .question-card.animate-in {
+      animation: fadeInUp 0.35s ease;
+    }
+
+    /* مقطع النص القرائي */
+    .passage-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      line-height: 1.9;
+      color: var(--text-silver);
+      direction: ltr;
+      text-align: left;
+      border-right: 3px solid var(--gold);
+    }
+    .passage-label {
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* التنقل بين الأسئلة */
+    .question-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      gap: 14px;
+    }
+
+    /* خيارات الإجابة */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* المؤقت الزمني */
+    #timer-display {
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      font-size: 1rem;
+      min-width: 55px;
+      text-align: center;
+    }
+
+    /* شريط القسم */
+    .section-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* مؤشر الأسئلة السريع */
+    .questions-dots {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 16px 0;
+    }
+    .q-dot {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid var(--border-glass);
+      cursor: pointer;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+    .q-dot.current { border-color: var(--gold); background: rgba(212,168,67,0.15); color: var(--gold); }
+    .q-dot.answered { background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.4); color: #4ade80; }
+
+    /* مرحلة إنهاء الاختبار */
+    #phase-finish {
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+    }
+
+    /* تأثير الإجابة الصحيحة/الخاطئة */
+    @keyframes correctFlash {
+      0% { background: rgba(34,197,94,0.05); }
+      50% { background: rgba(34,197,94,0.15); }
+      100% { background: rgba(34,197,94,0.05); }
+    }
+    @keyframes wrongFlash {
+      0% { background: rgba(239,68,68,0.05); }
+      50% { background: rgba(239,68,68,0.12); }
+      100% { background: rgba(239,68,68,0.05); }
+    }
+    .flash-correct { animation: correctFlash 0.4s ease; }
+    .flash-wrong { animation: wrongFlash 0.4s ease; }
+
+    @media (max-width:640px) {
+      .info-card { padding: 28px 20px; }
+      .question-card { padding: 20px 16px; }
+      .top-progress-logo { display: none; }
+    }
+  </style>
+</head>
+<body class="test-page">
+
+<!-- شاشة التحميل -->
+<div id="page-loader">
+  <div class="loader-logo">🎓 جاري تحميل الاختبار...</div>
+  <div class="loader-spinner"></div>
+</div>
+
+<!-- شريط التقدم العلوي (يظهر أثناء الاختبار) -->
+<div class="top-progress" id="top-progress" style="display:none">
+  <div class="top-progress-inner">
+    <div class="top-progress-logo">🎓 أكاديمية عايد</div>
+    <div class="top-progress-bar-wrap">
+      <div class="top-progress-bar-fill" id="top-bar"></div>
+    </div>
+    <div class="top-progress-text" id="top-progress-text">0 / 20</div>
+  </div>
+</div>
+
+<!-- =======================================
+     المرحلة 1: معلومات الطالب
+     ======================================= -->
+<div class="phase active" id="phase-info">
+  <div class="info-card">
+    <div style="text-align:center;margin-bottom:32px">
+      <div style="font-size:3rem;margin-bottom:12px">🎯</div>
+      <div class="section-badge" style="margin:0 auto 12px">اختبار تحديد المستوى — STEP 2026</div>
+      <h1 style="font-size:1.5rem;margin-bottom:10px">مرحباً! أخبرنا عن نفسك قبل البدء</h1>
+      <p style="font-size:0.87rem;color:var(--text-muted);line-height:1.7">
+        ستساعدنا هذه المعلومات في إعداد خطة دراسية مخصصة لك بدقة أعلى
+      </p>
+    </div>
+
+    <form id="student-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="student-name">الاسم الكامل *</label>
+        <input type="text" class="form-input" id="student-name" placeholder="أدخل اسمك الكامل" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="student-phone">رقم الجوال *</label>
+        <input type="tel" class="form-input" id="student-phone" placeholder="05XXXXXXXX" required dir="ltr" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="student-goal">هدفك من اختبار STEP *</label>
+        <select class="form-select" id="student-goal" required>
+          <option value="">-- اختر هدفك --</option>
+          <option value="القبول الجامعي">القبول الجامعي</option>
+          <option value="الابتعاث الخارجي">الابتعاث الخارجي</option>
+          <option value="التوظيف">التوظيف</option>
+          <option value="الإعفاء الأكاديمي">الإعفاء الأكاديمي</option>
+          <option value="الدراسات العليا">القبول في الدراسات العليا</option>
+          <option value="التطوير الذاتي">التطوير الذاتي</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="student-date">التاريخ المخطط لاختبار STEP (تقريبي)</label>
+        <input type="date" class="form-input" id="student-date" dir="ltr" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="student-hours">ساعات المذاكرة الأسبوعية المتاحة *</label>
+        <select class="form-select" id="student-hours" required>
+          <option value="">-- اختر الساعات --</option>
+          <option value="3">3 ساعات أو أقل</option>
+          <option value="5">4 — 6 ساعات</option>
+          <option value="9">7 — 12 ساعة</option>
+          <option value="15">أكثر من 12 ساعة</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="student-level">تقديرك لمستواك الحالي في الإنجليزية</label>
+        <select class="form-select" id="student-level">
+          <option value="">-- اختر التقدير --</option>
+          <option value="beginner">مبتدئ</option>
+          <option value="elementary">أساسي</option>
+          <option value="intermediate">متوسط</option>
+          <option value="upper">فوق المتوسط</option>
+          <option value="advanced">متقدم</option>
+        </select>
+      </div>
+
+      <!-- مربع التنبيهات -->
+      <div id="form-error" class="alert alert-warning" style="display:none;margin-bottom:16px">
+        <span>⚠️</span>
+        <span id="form-error-msg">يُرجى ملء الحقول المطلوبة</span>
+      </div>
+
+      <!-- معلومات الاختبار -->
+      <div class="alert alert-info" style="margin-bottom:20px">
+        <span>ℹ️</span>
+        <div style="font-size:0.85rem;line-height:1.7">
+          <strong>عن الاختبار:</strong> 20 سؤالاً تشمل 4 أقسام • الوقت الإجمالي: 30 دقيقة •
+          الاختبار مجاني بالكامل • ستحصل على تحليل مفصل فوراً بعد الإنهاء
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full btn-lg btn-pulse">
+        🚀 ابدأ الاختبار الآن
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- =======================================
+     المرحلة 2: الاختبار
+     ======================================= -->
+<div class="phase" id="phase-test">
+  <div class="test-body">
+
+    <!-- رأس الاختبار -->
+    <div class="test-header">
+      <div>
+        <div class="section-indicator" id="section-badge">📖 الاستيعاب القرائي</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:5px" id="question-counter">
+          السؤال 1 من 20
+        </div>
+      </div>
+
+      <div class="timer-wrap" id="timer-wrap">
+        <span>⏱</span>
+        <span id="timer-display">30:00</span>
+      </div>
+    </div>
+
+    <!-- مؤشر الأسئلة -->
+    <div class="questions-dots" id="questions-dots"></div>
+
+    <!-- بطاقة السؤال -->
+    <div class="question-card" id="question-card">
+      <div id="passage-container"></div>
+      <div class="question-number" id="question-num-label"></div>
+      <div class="question-text" id="question-text"></div>
+      <div class="options-grid" id="options-grid"></div>
+    </div>
+
+    <!-- تنقل -->
+    <div class="question-nav">
+      <button class="btn btn-ghost btn-sm" id="btn-prev" onclick="prevQuestion()">
+        ← السابق
+      </button>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn btn-outline btn-sm" id="btn-skip" onclick="skipQuestion()">
+          تخطّي
+        </button>
+        <button class="btn btn-primary btn-sm" id="btn-next" onclick="nextQuestion()">
+          التالي →
+        </button>
+      </div>
+    </div>
+
+    <!-- زر الإنهاء (يظهر في السؤال الأخير) -->
+    <div style="text-align:center;margin-top:20px" id="finish-area" class="hidden">
+      <button class="btn btn-primary btn-lg btn-pulse" onclick="finishTest()">
+        ✅ إنهاء الاختبار وعرض النتيجة
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- =======================================
+     المرحلة 3: الانتهاء
+     ======================================= -->
+<div class="phase" id="phase-finish">
+  <div class="info-card" style="text-align:center">
+    <div style="font-size:3rem;margin-bottom:16px">⏳</div>
+    <h2 style="margin-bottom:10px">جاري تحليل إجاباتك...</h2>
+    <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:24px">
+      نعالج نتائجك ونُعدّ خطتك الدراسية المخصصة
+    </p>
+    <div class="loader-spinner" style="margin:0 auto"></div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+/* =============================================
+   محرك اختبار تحديد المستوى
+   ============================================= */
+'use strict';
+
+// --- الحالة الكاملة للاختبار ---
+const TestState = {
+  questions: [],         // الأسئلة المختارة
+  current: 0,            // السؤال الحالي
+  answers: {},           // إجابات المستخدم {index: optionIndex}
+  studentData: {},       // بيانات الطالب
+  startTime: null,       // وقت البدء
+  timerInterval: null,   // مؤقت زمني
+  totalTime: 30 * 60,    // 30 دقيقة
+  timeLeft: 30 * 60,
+  passageCache: {},      // لتجنب تكرار عرض نفس النص
+};
+
+// --- تحميل الأسئلة ---
+async function loadQuestions() {
+  try {
+    const res = await fetch('data/questions.json');
+    const data = await res.json();
+    return data.questions;
+  } catch (e) {
+    console.error('خطأ في تحميل الأسئلة:', e);
+    return [];
+  }
+}
+
+// --- اختيار 20 سؤالاً موزعاً ---
+function selectQuestions(allQuestions) {
+  const sections = {
+    reading: { target: 8, questions: [] },
+    grammar: { target: 6, questions: [] },
+    vocabulary: { target: 3, questions: [] },
+    listening: { target: 3, questions: [] },
+  };
+
+  // توزيع الأسئلة حسب القسم
+  allQuestions.forEach(q => {
+    if (sections[q.section]) sections[q.section].questions.push(q);
+  });
+
+  // Fisher-Yates Shuffle
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  let selected = [];
+  Object.values(sections).forEach(sec => {
+    const shuffled = shuffle(sec.questions);
+    selected = selected.concat(shuffled.slice(0, sec.target));
+  });
+
+  // خلط النهائي
+  return shuffle(selected);
+}
+
+// --- الحصول على اسم القسم ---
+function getSectionName(section) {
+  const names = {
+    reading: '📖 الاستيعاب القرائي',
+    grammar: '✍️ التراكيب النحوية',
+    vocabulary: '📚 المفردات',
+    listening: '🎧 فهم المسموع',
+  };
+  return names[section] || section;
+}
+
+// --- عرض السؤال ---
+function renderQuestion(index) {
+  const q = TestState.questions[index];
+  if (!q) return;
+
+  const card = document.getElementById('question-card');
+  card.className = 'question-card animate-in';
+  setTimeout(() => card.classList.remove('animate-in'), 400);
+
+  // تحديث القسم
+  document.getElementById('section-badge').textContent = getSectionName(q.section);
+  document.getElementById('question-counter').textContent = `السؤال ${index + 1} من ${TestState.questions.length}`;
+  document.getElementById('question-num-label').textContent = `السؤال ${index + 1}`;
+
+  // المقطع القرائي
+  const passageContainer = document.getElementById('passage-container');
+  if (q.passage) {
+    passageContainer.innerHTML = `
+      <div class="passage-label">📄 اقرأ النص التالي ثم أجب على السؤال:</div>
+      <div class="passage-box">${q.passage}</div>
+    `;
+  } else {
+    passageContainer.innerHTML = '';
+  }
+
+  // نص السؤال
+  const qtextEl = document.getElementById('question-text');
+  qtextEl.textContent = q.question;
+  // إذا كان السؤال بالإنجليزية
+  if (/^[A-Za-z]/.test(q.question)) {
+    qtextEl.style.direction = 'ltr';
+    qtextEl.style.textAlign = 'left';
+  } else {
+    qtextEl.style.direction = 'rtl';
+    qtextEl.style.textAlign = 'right';
+  }
+
+  // الخيارات
+  const optionsGrid = document.getElementById('options-grid');
+  const letters = ['A', 'B', 'C', 'D'];
+  optionsGrid.innerHTML = q.options.map((opt, i) => {
+    let cls = 'option-btn';
+    const answered = TestState.answers[index];
+    if (answered !== undefined) {
+      if (i === answered) cls += answered === q.answer ? ' correct' : ' wrong';
+      if (i === q.answer && answered !== q.answer) cls += ' correct';
+    }
+    const isLTR = /^[A-Za-z]/.test(opt);
+    return `
+      <button class="${cls}" onclick="selectAnswer(${i})" ${answered !== undefined ? 'disabled' : ''}>
+        <span class="option-letter">${letters[i]}</span>
+        <span style="${isLTR ? 'direction:ltr;text-align:left;flex:1' : 'flex:1'}">${opt}</span>
+      </button>
+    `;
+  }).join('');
+
+  // تحديث النقاط الدالة
+  renderDots();
+
+  // تحديث أزرار التنقل
+  document.getElementById('btn-prev').disabled = index === 0;
+  document.getElementById('btn-next').classList.toggle('hidden', index === TestState.questions.length - 1);
+  document.getElementById('btn-skip').classList.toggle('hidden', index === TestState.questions.length - 1);
+  document.getElementById('finish-area').classList.toggle('hidden', index !== TestState.questions.length - 1);
+
+  // تحديث شريط التقدم
+  const answered = Object.keys(TestState.answers).length;
+  const pct = ((answered) / TestState.questions.length) * 100;
+  document.getElementById('top-bar').style.width = pct + '%';
+  document.getElementById('top-progress-text').textContent = `${answered} / ${TestState.questions.length}`;
+}
+
+// --- اختيار إجابة ---
+function selectAnswer(optionIndex) {
+  if (TestState.answers[TestState.current] !== undefined) return;
+
+  const q = TestState.questions[TestState.current];
+  TestState.answers[TestState.current] = optionIndex;
+
+  // تأثير بصري
+  const card = document.getElementById('question-card');
+  if (optionIndex === q.answer) {
+    card.classList.add('flash-correct');
+  } else {
+    card.classList.add('flash-wrong');
+  }
+  setTimeout(() => {
+    card.classList.remove('flash-correct', 'flash-wrong');
+  }, 500);
+
+  // إعادة العرض مع التمييز
+  renderQuestion(TestState.current);
+
+  // الانتقال التلقائي بعد ثانية ونصف
+  setTimeout(() => {
+    if (TestState.current < TestState.questions.length - 1) {
+      nextQuestion();
+    }
+  }, 1500);
+}
+
+// --- التنقل ---
+function nextQuestion() {
+  if (TestState.current < TestState.questions.length - 1) {
+    TestState.current++;
+    renderQuestion(TestState.current);
+  }
+}
+
+function prevQuestion() {
+  if (TestState.current > 0) {
+    TestState.current--;
+    renderQuestion(TestState.current);
+  }
+}
+
+function skipQuestion() {
+  nextQuestion();
+}
+
+// --- النقاط الدالة ---
+function renderDots() {
+  const container = document.getElementById('questions-dots');
+  container.innerHTML = TestState.questions.map((_, i) => {
+    let cls = 'q-dot';
+    if (i === TestState.current) cls += ' current';
+    else if (TestState.answers[i] !== undefined) cls += ' answered';
+    return `<div class="${cls}" onclick="goToQuestion(${i})" title="السؤال ${i+1}">${i+1}</div>`;
+  }).join('');
+}
+
+function goToQuestion(i) {
+  TestState.current = i;
+  renderQuestion(i);
+}
+
+// --- المؤقت الزمني ---
+function startTimer() {
+  TestState.timeLeft = TestState.totalTime;
+  TestState.timerInterval = setInterval(() => {
+    TestState.timeLeft--;
+    updateTimerDisplay();
+    if (TestState.timeLeft <= 0) {
+      clearInterval(TestState.timerInterval);
+      finishTest(true);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(TestState.timeLeft / 60).toString().padStart(2, '0');
+  const s = (TestState.timeLeft % 60).toString().padStart(2, '0');
+  const display = document.getElementById('timer-display');
+  const wrap = document.getElementById('timer-wrap');
+  display.textContent = `${m}:${s}`;
+  wrap.classList.toggle('urgent', TestState.timeLeft <= 300);
+}
+
+// --- إنهاء الاختبار ---
+function finishTest(timedOut = false) {
+  clearInterval(TestState.timerInterval);
+
+  // حساب النتائج
+  const results = calculateResults();
+
+  // حفظ في LocalStorage
+  const examData = {
+    studentData: TestState.studentData,
+    results: results,
+    answers: TestState.answers,
+    questions: TestState.questions.map(q => ({
+      id: q.id,
+      section: q.section,
+      difficulty: q.difficulty,
+      question: q.question,
+      answer: q.answer,
+      options: q.options,
+      explanation: q.explanation,
+    })),
+    completedAt: new Date().toISOString(),
+    timedOut: timedOut,
+    timeTaken: TestState.totalTime - TestState.timeLeft,
+  };
+
+  Store.set('ayed_exam_data', examData);
+
+  // إظهار مرحلة الانتهاء
+  switchPhase('finish');
+
+  // الانتقال لصفحة النتائج بعد لحظة
+  setTimeout(() => {
+    window.location.href = 'results.html';
+  }, 2500);
+}
+
+// --- حساب النتائج ---
+function calculateResults() {
+  const sections = { reading: { correct: 0, total: 0 }, grammar: { correct: 0, total: 0 }, vocabulary: { correct: 0, total: 0 }, listening: { correct: 0, total: 0 } };
+  let totalCorrect = 0;
+  const reviewItems = [];
+
+  TestState.questions.forEach((q, i) => {
+    const ans = TestState.answers[i];
+    sections[q.section].total++;
+
+    if (ans !== undefined) {
+      if (ans === q.answer) {
+        sections[q.section].correct++;
+        totalCorrect++;
+      } else {
+        reviewItems.push({
+          qIndex: i,
+          section: q.section,
+          question: q.question,
+          userAnswer: ans,
+          correctAnswer: q.answer,
+          explanation: q.explanation,
+        });
+      }
+    } else {
+      // لم يُجب
+      reviewItems.push({
+        qIndex: i,
+        section: q.section,
+        question: q.question,
+        userAnswer: null,
+        correctAnswer: q.answer,
+        explanation: q.explanation,
+        skipped: true,
+      });
+    }
+  });
+
+  // النسب المئوية لكل قسم
+  const sectionPcts = {};
+  Object.entries(sections).forEach(([key, val]) => {
+    sectionPcts[key] = val.total > 0 ? Math.round((val.correct / val.total) * 100) : 0;
+  });
+
+  // تحديد المستوى
+  const overall = Math.round((totalCorrect / TestState.questions.length) * 100);
+  let level, levelEn, color;
+  if (overall >= 90) { level = 'متقدم جداً'; levelEn = 'Advanced'; color = '#22c55e'; }
+  else if (overall >= 75) { level = 'متقدم'; levelEn = 'Upper-Intermediate'; color = '#16a34a'; }
+  else if (overall >= 60) { level = 'متوسط متقدم'; levelEn = 'Intermediate+'; color = '#d97706'; }
+  else if (overall >= 45) { level = 'متوسط'; levelEn = 'Intermediate'; color = '#f59e0b'; }
+  else if (overall >= 30) { level = 'أساسي'; levelEn = 'Elementary'; color = '#ef4444'; }
+  else { level = 'مبتدئ'; levelEn = 'Beginner'; color = '#dc2626'; }
+
+  return {
+    totalCorrect,
+    totalQuestions: TestState.questions.length,
+    overall,
+    level,
+    levelEn,
+    levelColor: color,
+    sections,
+    sectionPcts,
+    reviewItems,
+    answeredCount: Object.keys(TestState.answers).length,
+  };
+}
+
+// --- التبديل بين المراحل ---
+function switchPhase(id) {
+  document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+  document.getElementById('phase-' + id).classList.add('active');
+
+  if (id === 'test') {
+    document.getElementById('top-progress').style.display = 'flex';
+  } else {
+    document.getElementById('top-progress').style.display = 'none';
+  }
+}
+
+// --- التحقق من النموذج ---
+document.getElementById('student-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('student-name').value.trim();
+  const phone = document.getElementById('student-phone').value.trim();
+  const goal = document.getElementById('student-goal').value;
+  const hours = document.getElementById('student-hours').value;
+
+  const errEl = document.getElementById('form-error');
+  const errMsg = document.getElementById('form-error-msg');
+
+  if (!name || name.length < 3) {
+    errEl.style.display = 'flex';
+    errMsg.textContent = 'يُرجى إدخال اسم كامل (3 أحرف على الأقل)';
+    document.getElementById('student-name').focus();
+    return;
+  }
+  if (!phone || !/^05[0-9]{8}$/.test(phone)) {
+    errEl.style.display = 'flex';
+    errMsg.textContent = 'يُرجى إدخال رقم جوال صحيح (05XXXXXXXX)';
+    document.getElementById('student-phone').focus();
+    return;
+  }
+  if (!goal) {
+    errEl.style.display = 'flex';
+    errMsg.textContent = 'يُرجى تحديد هدفك من اختبار STEP';
+    return;
+  }
+  if (!hours) {
+    errEl.style.display = 'flex';
+    errMsg.textContent = 'يُرجى تحديد ساعات المذاكرة الأسبوعية';
+    return;
+  }
+
+  errEl.style.display = 'none';
+
+  // حفظ بيانات الطالب
+  TestState.studentData = {
+    name,
+    phone,
+    goal,
+    hours,
+    level: document.getElementById('student-level').value,
+    examDate: document.getElementById('student-date').value,
+  };
+
+  // الزر: حالة التحميل
+  const btn = e.target.querySelector('[type=submit]');
+  btn.textContent = '⏳ جاري تحميل الأسئلة...';
+  btn.disabled = true;
+
+  // تحميل الأسئلة
+  const allQuestions = await loadQuestions();
+  if (!allQuestions.length) {
+    errEl.style.display = 'flex';
+    errMsg.textContent = 'حدث خطأ في تحميل الأسئلة. يُرجى تحديث الصفحة.';
+    btn.textContent = '🚀 ابدأ الاختبار الآن';
+    btn.disabled = false;
+    return;
+  }
+
+  TestState.questions = selectQuestions(allQuestions);
+  TestState.current = 0;
+  TestState.answers = {};
+  TestState.startTime = Date.now();
+
+  // الانتقال للاختبار
+  switchPhase('test');
+  renderQuestion(0);
+  startTimer();
+});
+
+// --- التعامل مع إغلاق الصفحة ---
+window.addEventListener('beforeunload', function(e) {
+  if (TestState.questions.length > 0 && Object.keys(TestState.answers).length > 0) {
+    e.preventDefault();
+    e.returnValue = 'لديك إجابات محفوظة. هل تريد مغادرة الصفحة؟';
+  }
+});
+</script>
+</body>
+</html>

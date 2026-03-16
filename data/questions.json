@@ -1,0 +1,1239 @@
+{
+  "sections": {
+    "reading": {
+      "name": "الاستيعاب القرائي",
+      "nameEn": "Reading Comprehension",
+      "weight": 40,
+      "icon": "📖",
+      "color": "#3b82f6"
+    },
+    "grammar": {
+      "name": "التراكيب النحوية",
+      "nameEn": "Sentence Structure & Grammar",
+      "weight": 30,
+      "icon": "✍️",
+      "color": "#8b5cf6"
+    },
+    "vocabulary": {
+      "name": "المفردات",
+      "nameEn": "Vocabulary",
+      "weight": 15,
+      "icon": "📚",
+      "color": "#f59e0b"
+    },
+    "listening": {
+      "name": "فهم المسموع",
+      "nameEn": "Listening Comprehension",
+      "weight": 15,
+      "icon": "🎧",
+      "color": "#10b981"
+    }
+  },
+  "questions": [
+    {
+      "id": 1,
+      "section": "reading",
+      "difficulty": "medium",
+      "passage": "The Amazon rainforest, often referred to as the 'lungs of the Earth,' produces approximately 20% of the world's oxygen. Spanning over 5.5 million square kilometers, it is home to an estimated 10% of all species on Earth. However, deforestation threatens this vital ecosystem. Studies indicate that between 2000 and 2020, over 400,000 square kilometers of forest were cleared, primarily for agriculture and cattle ranching.",
+      "question": "According to the passage, what is the primary cause of Amazon deforestation?",
+      "options": ["Industrial pollution", "Agriculture and cattle ranching", "Urban expansion", "Mining activities"],
+      "answer": 1,
+      "explanation": "The passage directly states 'primarily for agriculture and cattle ranching.'"
+    },
+    {
+      "id": 2,
+      "section": "reading",
+      "difficulty": "medium",
+      "passage": "The Amazon rainforest, often referred to as the 'lungs of the Earth,' produces approximately 20% of the world's oxygen. Spanning over 5.5 million square kilometers, it is home to an estimated 10% of all species on Earth. However, deforestation threatens this vital ecosystem. Studies indicate that between 2000 and 2020, over 400,000 square kilometers of forest were cleared, primarily for agriculture and cattle ranching.",
+      "question": "The phrase 'lungs of the Earth' in the passage most likely refers to the forest's ability to:",
+      "options": ["House diverse wildlife", "Produce oxygen for the planet", "Regulate global temperature", "Filter water supplies"],
+      "answer": 1,
+      "explanation": "Just as lungs supply oxygen to the body, the Amazon produces 20% of the world's oxygen."
+    },
+    {
+      "id": 3,
+      "section": "reading",
+      "difficulty": "hard",
+      "passage": "Cognitive behavioral therapy (CBT) is a form of psychological treatment that has been demonstrated to be effective for a range of problems including depression, anxiety disorders, alcohol and drug use problems, marital problems, eating disorders, and severe mental illness. Numerous research studies suggest that CBT leads to significant improvement in functioning and quality of life.",
+      "question": "The word 'demonstrated' in the passage is closest in meaning to:",
+      "options": ["Suggested", "Proven", "Denied", "Assumed"],
+      "answer": 1,
+      "explanation": "'Demonstrated' means proven or shown with evidence."
+    },
+    {
+      "id": 4,
+      "section": "reading",
+      "difficulty": "medium",
+      "passage": "Cognitive behavioral therapy (CBT) is a form of psychological treatment that has been demonstrated to be effective for a range of problems including depression, anxiety disorders, alcohol and drug use problems, marital problems, eating disorders, and severe mental illness. Numerous research studies suggest that CBT leads to significant improvement in functioning and quality of life.",
+      "question": "According to the passage, CBT is primarily a treatment for:",
+      "options": ["Physical diseases", "Psychological problems", "Neurological disorders", "Genetic conditions"],
+      "answer": 1,
+      "explanation": "The passage describes CBT as 'psychological treatment' for mental health issues."
+    },
+    {
+      "id": 5,
+      "section": "reading",
+      "difficulty": "hard",
+      "passage": "Renewable energy sources, such as solar and wind power, are becoming increasingly cost-competitive with fossil fuels. The International Energy Agency (IEA) reported that solar power is now the cheapest source of electricity in history. Despite this progress, the transition to renewable energy faces significant challenges, including energy storage limitations and the need for substantial infrastructure investment.",
+      "question": "According to the IEA, which energy source is currently the cheapest in history?",
+      "options": ["Wind power", "Nuclear energy", "Solar power", "Hydroelectric power"],
+      "answer": 2,
+      "explanation": "The passage states 'solar power is now the cheapest source of electricity in history.'"
+    },
+    {
+      "id": 6,
+      "section": "reading",
+      "difficulty": "medium",
+      "passage": "Renewable energy sources, such as solar and wind power, are becoming increasingly cost-competitive with fossil fuels. The International Energy Agency (IEA) reported that solar power is now the cheapest source of electricity in history. Despite this progress, the transition to renewable energy faces significant challenges, including energy storage limitations and the need for substantial infrastructure investment.",
+      "question": "Which of the following is mentioned as a challenge for renewable energy transition?",
+      "options": ["High cost of solar panels", "Political opposition", "Energy storage limitations", "Lack of public interest"],
+      "answer": 2,
+      "explanation": "The passage explicitly mentions 'energy storage limitations' as a challenge."
+    },
+    {
+      "id": 7,
+      "section": "reading",
+      "difficulty": "easy",
+      "passage": "Water covers approximately 71% of the Earth's surface. However, only 3% of this water is fresh, and most of it is locked in glaciers and ice caps. This means that less than 1% of all water on Earth is accessible as liquid fresh water in lakes, rivers, and underground aquifers. With global population growth and climate change, water scarcity is becoming one of the most critical challenges of the 21st century.",
+      "question": "What percentage of Earth's water is fresh?",
+      "options": ["71%", "3%", "1%", "10%"],
+      "answer": 1,
+      "explanation": "The passage clearly states 'only 3% of this water is fresh.'"
+    },
+    {
+      "id": 8,
+      "section": "reading",
+      "difficulty": "medium",
+      "passage": "Water covers approximately 71% of the Earth's surface. However, only 3% of this water is fresh, and most of it is locked in glaciers and ice caps. This means that less than 1% of all water on Earth is accessible as liquid fresh water in lakes, rivers, and underground aquifers. With global population growth and climate change, water scarcity is becoming one of the most critical challenges of the 21st century.",
+      "question": "The word 'scarcity' in the passage means:",
+      "options": ["Abundance", "Quality", "Shortage", "Distribution"],
+      "answer": 2,
+      "explanation": "'Scarcity' means a shortage or lack of something."
+    },
+    {
+      "id": 9,
+      "section": "reading",
+      "difficulty": "hard",
+      "passage": "Artificial intelligence is reshaping the global economy at an unprecedented pace. While AI creates new industries and enhances productivity, it simultaneously displaces traditional jobs. A 2023 McKinsey report estimated that automation could affect up to 30% of current work activities by 2030. Economists debate whether new jobs created by AI will adequately compensate for those lost.",
+      "question": "What can be inferred from the passage about economists' views on AI and employment?",
+      "options": ["They unanimously agree AI will create more jobs than it destroys", "They are divided on whether AI-created jobs will replace those lost", "They believe AI will eliminate all manual labor jobs", "They support slowing down AI development"],
+      "answer": 1,
+      "explanation": "The passage says 'Economists debate' — indicating disagreement and division on this issue."
+    },
+    {
+      "id": 10,
+      "section": "reading",
+      "difficulty": "medium",
+      "passage": "Artificial intelligence is reshaping the global economy at an unprecedented pace. While AI creates new industries and enhances productivity, it simultaneously displaces traditional jobs. A 2023 McKinsey report estimated that automation could affect up to 30% of current work activities by 2030. Economists debate whether new jobs created by AI will adequately compensate for those lost.",
+      "question": "According to the McKinsey report, what percentage of work activities could be affected by automation by 2030?",
+      "options": ["10%", "20%", "30%", "50%"],
+      "answer": 2,
+      "explanation": "The passage states 'automation could affect up to 30% of current work activities by 2030.'"
+    },
+    {
+      "id": 11,
+      "section": "reading",
+      "difficulty": "medium",
+      "passage": "The Mediterranean diet, rich in fruits, vegetables, whole grains, legumes, nuts, and olive oil, has long been associated with numerous health benefits. Research published in the New England Journal of Medicine found that individuals following this diet had a 30% lower risk of cardiovascular events compared to those on a low-fat diet. The diet's anti-inflammatory properties are believed to be a key factor in its health benefits.",
+      "question": "What is the main health benefit of the Mediterranean diet mentioned in the passage?",
+      "options": ["Weight loss", "Reduced cardiovascular risk", "Improved mental health", "Better digestion"],
+      "answer": 1,
+      "explanation": "The passage highlights '30% lower risk of cardiovascular events' as the key benefit."
+    },
+    {
+      "id": 12,
+      "section": "reading",
+      "difficulty": "hard",
+      "passage": "The Mediterranean diet, rich in fruits, vegetables, whole grains, legumes, nuts, and olive oil, has long been associated with numerous health benefits. Research published in the New England Journal of Medicine found that individuals following this diet had a 30% lower risk of cardiovascular events compared to those on a low-fat diet. The diet's anti-inflammatory properties are believed to be a key factor in its health benefits.",
+      "question": "The word 'anti-inflammatory' in the last sentence refers to the diet's ability to:",
+      "options": ["Reduce fever", "Decrease bodily inflammation", "Increase metabolism", "Boost immune response"],
+      "answer": 1,
+      "explanation": "'Anti-inflammatory' means reducing or fighting inflammation in the body."
+    },
+    {
+      "id": 13,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Choose the correct sentence:",
+      "options": [
+        "Neither of the students were prepared for the exam.",
+        "Neither of the students was prepared for the exam.",
+        "Neither of the students are prepared for the exam.",
+        "Neither of the students have prepared for the exam."
+      ],
+      "answer": 1,
+      "explanation": "'Neither' takes a singular verb: 'was' is correct."
+    },
+    {
+      "id": 14,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Select the correct form: 'By the time she arrived, the meeting ___.'",
+      "options": ["has already ended", "already ended", "had already ended", "already ending"],
+      "answer": 2,
+      "explanation": "Past perfect (had + past participle) is used for an action completed before another past action."
+    },
+    {
+      "id": 15,
+      "section": "grammar",
+      "difficulty": "hard",
+      "question": "Which sentence uses the subjunctive mood correctly?",
+      "options": [
+        "The committee insists that he attends every meeting.",
+        "The committee insists that he attend every meeting.",
+        "The committee insists that he is attending every meeting.",
+        "The committee insists that he attended every meeting."
+      ],
+      "answer": 1,
+      "explanation": "After verbs like 'insist, recommend, suggest,' the subjunctive uses the base form of the verb without 's.'"
+    },
+    {
+      "id": 16,
+      "section": "grammar",
+      "difficulty": "easy",
+      "question": "Choose the sentence with correct subject-verb agreement:",
+      "options": [
+        "The team are playing well this season.",
+        "The team is playing well this season.",
+        "The team were playing well this season.",
+        "The team been playing well this season."
+      ],
+      "answer": 1,
+      "explanation": "In American English, collective nouns like 'team' take singular verbs."
+    },
+    {
+      "id": 17,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Select the correct option: 'She suggested ___ to the doctor immediately.'",
+      "options": ["going", "to go", "go", "gone"],
+      "answer": 0,
+      "explanation": "After 'suggest,' we use a gerund (-ing form)."
+    },
+    {
+      "id": 18,
+      "section": "grammar",
+      "difficulty": "hard",
+      "question": "Which sentence is grammatically correct?",
+      "options": [
+        "The data shows a significant increase in temperatures.",
+        "The data show a significant increase in temperatures.",
+        "The data is showing a significant increase in temperatures.",
+        "The data were showed a significant increase in temperatures."
+      ],
+      "answer": 1,
+      "explanation": "'Data' is technically plural (datum = singular), though 'data shows' is widely accepted in informal use. In academic contexts, 'data show' is preferred."
+    },
+    {
+      "id": 19,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Choose the sentence with the correct use of articles:",
+      "options": [
+        "She is best student in the class.",
+        "She is a best student in the class.",
+        "She is the best student in the class.",
+        "She is best a student in the class."
+      ],
+      "answer": 2,
+      "explanation": "Use 'the' with superlatives: 'the best student.'"
+    },
+    {
+      "id": 20,
+      "section": "grammar",
+      "difficulty": "easy",
+      "question": "Select the correct passive form: 'Someone stole the car.'",
+      "options": [
+        "The car is stolen.",
+        "The car was stolen.",
+        "The car has steal.",
+        "The car stolen was."
+      ],
+      "answer": 1,
+      "explanation": "Passive voice in simple past: 'was/were + past participle.'"
+    },
+    {
+      "id": 21,
+      "section": "grammar",
+      "difficulty": "hard",
+      "question": "Which option correctly completes: 'I wish I ___ more time to study.'",
+      "options": ["have", "had", "will have", "having"],
+      "answer": 1,
+      "explanation": "'Wish' + past simple expresses a wish about a present situation: 'I wish I had...'"
+    },
+    {
+      "id": 22,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Choose the correct sentence with a conditional clause:",
+      "options": [
+        "If he will study harder, he would pass the exam.",
+        "If he studied harder, he will pass the exam.",
+        "If he studied harder, he would pass the exam.",
+        "If he studies harder, he would pass the exam."
+      ],
+      "answer": 2,
+      "explanation": "Second conditional: 'If + past simple, would + base verb' for hypothetical situations."
+    },
+    {
+      "id": 23,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Select the correct comparative form: 'This exam is ___ than I expected.'",
+      "options": ["more difficult", "most difficult", "difficulter", "the most difficult"],
+      "answer": 0,
+      "explanation": "For adjectives with 3+ syllables, use 'more + adjective' for comparison."
+    },
+    {
+      "id": 24,
+      "section": "grammar",
+      "difficulty": "hard",
+      "question": "Which sentence has a correctly placed modifier?",
+      "options": [
+        "Walking down the street, the trees were beautiful.",
+        "Walking down the street, she noticed the beautiful trees.",
+        "She noticed the trees were beautiful walking down the street.",
+        "The trees walking down the street were beautiful."
+      ],
+      "answer": 1,
+      "explanation": "The participial phrase 'Walking down the street' must be next to the noun it modifies — 'she.'"
+    },
+    {
+      "id": 25,
+      "section": "grammar",
+      "difficulty": "easy",
+      "question": "Choose the correct preposition: 'She has been working here ___ five years.'",
+      "options": ["since", "for", "during", "from"],
+      "answer": 1,
+      "explanation": "'For' is used with periods of time (five years). 'Since' is used with specific points in time."
+    },
+    {
+      "id": 26,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Select the sentence with correct punctuation:",
+      "options": [
+        "However the results were inconclusive.",
+        "However; the results were inconclusive.",
+        "However, the results were inconclusive.",
+        "However: the results were inconclusive."
+      ],
+      "answer": 2,
+      "explanation": "Transitional words like 'however' at the start of a sentence are followed by a comma."
+    },
+    {
+      "id": 27,
+      "section": "grammar",
+      "difficulty": "hard",
+      "question": "Which sentence correctly uses a relative clause?",
+      "options": [
+        "The professor which taught me chemistry retired last year.",
+        "The professor who taught me chemistry retired last year.",
+        "The professor whom taught me chemistry retired last year.",
+        "The professor that taught me chemistry he retired last year."
+      ],
+      "answer": 1,
+      "explanation": "For people, use 'who' as the subject of the relative clause."
+    },
+    {
+      "id": 28,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Choose the correct form: 'The report ___ to the board by Friday.'",
+      "options": [
+        "must be submitted",
+        "must submitted",
+        "must submitting",
+        "must have submitted"
+      ],
+      "answer": 0,
+      "explanation": "Modal + passive: 'must be + past participle.'"
+    },
+    {
+      "id": 29,
+      "section": "vocabulary",
+      "difficulty": "medium",
+      "question": "The word 'meticulous' most closely means:",
+      "options": ["Careless and rushed", "Showing great attention to detail", "Bold and innovative", "Secretive and reserved"],
+      "answer": 1,
+      "explanation": "'Meticulous' means very careful and precise, paying great attention to detail."
+    },
+    {
+      "id": 30,
+      "section": "vocabulary",
+      "difficulty": "hard",
+      "question": "Choose the word that best completes: 'The scientist's ___ approach to data collection ensured the reliability of her findings.'",
+      "options": ["haphazard", "rigorous", "superficial", "arbitrary"],
+      "answer": 1,
+      "explanation": "'Rigorous' means thorough and careful — fitting for reliable scientific work."
+    },
+    {
+      "id": 31,
+      "section": "vocabulary",
+      "difficulty": "medium",
+      "question": "The word 'indigenous' means:",
+      "options": ["Foreign or imported", "Modern or innovative", "Originating naturally in a place", "Artificial or synthetic"],
+      "answer": 2,
+      "explanation": "'Indigenous' refers to something or someone originally from a particular region or environment."
+    },
+    {
+      "id": 32,
+      "section": "vocabulary",
+      "difficulty": "easy",
+      "question": "What does 'abundant' mean?",
+      "options": ["Scarce", "Plentiful", "Hidden", "Expensive"],
+      "answer": 1,
+      "explanation": "'Abundant' means existing in large quantities; more than enough."
+    },
+    {
+      "id": 33,
+      "section": "vocabulary",
+      "difficulty": "medium",
+      "question": "Choose the best synonym for 'diminish':",
+      "options": ["Increase", "Enhance", "Reduce", "Maintain"],
+      "answer": 2,
+      "explanation": "'Diminish' means to make or become smaller, weaker, or less important."
+    },
+    {
+      "id": 34,
+      "section": "vocabulary",
+      "difficulty": "hard",
+      "question": "Which word best fits: 'Her speech was so ___ that even complex ideas became easily understandable.'",
+      "options": ["ambiguous", "lucid", "verbose", "cryptic"],
+      "answer": 1,
+      "explanation": "'Lucid' means expressed clearly and easily understood."
+    },
+    {
+      "id": 35,
+      "section": "vocabulary",
+      "difficulty": "medium",
+      "question": "The word 'ubiquitous' means:",
+      "options": ["Rare and unusual", "Present everywhere simultaneously", "Temporary and fleeting", "Visible only occasionally"],
+      "answer": 1,
+      "explanation": "'Ubiquitous' means seeming to appear everywhere at the same time."
+    },
+    {
+      "id": 36,
+      "section": "vocabulary",
+      "difficulty": "hard",
+      "question": "Choose the word closest in meaning to 'exacerbate':",
+      "options": ["Alleviate", "Resolve", "Worsen", "Ignore"],
+      "answer": 2,
+      "explanation": "'Exacerbate' means to make a problem, bad situation, or negative feeling worse."
+    },
+    {
+      "id": 37,
+      "section": "vocabulary",
+      "difficulty": "medium",
+      "question": "What does 'pragmatic' mean?",
+      "options": ["Idealistic and theoretical", "Dealing with practical matters", "Emotional and passionate", "Strict and formal"],
+      "answer": 1,
+      "explanation": "'Pragmatic' means dealing with things sensibly and realistically in a practical way."
+    },
+    {
+      "id": 38,
+      "section": "vocabulary",
+      "difficulty": "easy",
+      "question": "The word 'crucial' means:",
+      "options": ["Unimportant", "Extremely important", "Difficult to understand", "Very simple"],
+      "answer": 1,
+      "explanation": "'Crucial' means decisive or critical, especially in the success or failure of something."
+    },
+    {
+      "id": 39,
+      "section": "vocabulary",
+      "difficulty": "hard",
+      "question": "Which word best fills: 'The new evidence ___ the previously accepted theory.'",
+      "options": ["corroborated", "refuted", "ignored", "delayed"],
+      "answer": 1,
+      "explanation": "'Refuted' means to prove a statement or theory to be wrong or false."
+    },
+    {
+      "id": 40,
+      "section": "vocabulary",
+      "difficulty": "medium",
+      "question": "What is the meaning of 'coherent'?",
+      "options": ["Logical and consistent", "Scattered and disorganized", "Loud and aggressive", "Silent and passive"],
+      "answer": 0,
+      "explanation": "'Coherent' means (of an argument, theory, or policy) logical and consistent."
+    },
+    {
+      "id": 41,
+      "section": "vocabulary",
+      "difficulty": "medium",
+      "question": "Choose the best antonym for 'transparent':",
+      "options": ["Clear", "Obvious", "Opaque", "Visible"],
+      "answer": 2,
+      "explanation": "'Opaque' is the antonym of 'transparent' — it means not see-through or unclear."
+    },
+    {
+      "id": 42,
+      "section": "vocabulary",
+      "difficulty": "hard",
+      "question": "What does 'tenacious' mean?",
+      "options": ["Easily discouraged", "Holding firmly to a purpose or belief", "Quick to change opinions", "Indifferent to outcomes"],
+      "answer": 1,
+      "explanation": "'Tenacious' means holding firmly to something; very determined and persistent."
+    },
+    {
+      "id": 43,
+      "section": "listening",
+      "difficulty": "easy",
+      "question": "In academic conversations, when a professor says 'Let's pick up where we left off,' they mean:",
+      "options": [
+        "Start the lesson from the beginning",
+        "Continue from the last stopping point",
+        "Skip a portion of the material",
+        "Review the entire previous lecture"
+      ],
+      "answer": 1,
+      "explanation": "'Pick up where we left off' is an idiomatic expression meaning to continue from where you previously stopped."
+    },
+    {
+      "id": 44,
+      "section": "listening",
+      "difficulty": "medium",
+      "question": "A lecturer says: 'This is a controversial topic, so I want you to take everything I say with a grain of salt.' What does this mean?",
+      "options": [
+        "Add salt to your food while studying",
+        "Accept information cautiously without taking it too literally",
+        "Believe everything the lecturer says",
+        "The topic is related to chemistry"
+      ],
+      "answer": 1,
+      "explanation": "'Take with a grain of salt' is an idiom meaning to consider information with some skepticism."
+    },
+    {
+      "id": 45,
+      "section": "listening",
+      "difficulty": "medium",
+      "question": "During a class discussion, a student says: 'I see your point, but I beg to differ.' This means the student:",
+      "options": [
+        "Agrees completely with the speaker",
+        "Wants to ask for more information",
+        "Respectfully disagrees",
+        "Is confused by the argument"
+      ],
+      "answer": 2,
+      "explanation": "'I beg to differ' is a polite way of saying 'I disagree.'"
+    },
+    {
+      "id": 46,
+      "section": "listening",
+      "difficulty": "hard",
+      "question": "A professor says: 'This research is groundbreaking.' The word 'groundbreaking' in this context means:",
+      "options": [
+        "Related to geology and earth science",
+        "Revolutionary and innovative",
+        "Conducted underground",
+        "Physically destructive"
+      ],
+      "answer": 1,
+      "explanation": "'Groundbreaking' means innovative and pioneering — introducing new approaches."
+    },
+    {
+      "id": 47,
+      "section": "listening",
+      "difficulty": "medium",
+      "question": "In a university setting, when a professor says 'Office hours are from 2 to 4 PM,' what is the purpose of office hours?",
+      "options": [
+        "Time when the professor is in their office for administrative work only",
+        "Time when students can visit the professor for questions and discussion",
+        "Required attendance time for all students",
+        "Time for grading exams"
+      ],
+      "answer": 1,
+      "explanation": "Office hours are designated times when students can visit professors for academic support."
+    },
+    {
+      "id": 48,
+      "section": "listening",
+      "difficulty": "hard",
+      "question": "A student hears: 'The deadline is set in stone.' This means:",
+      "options": [
+        "The deadline is written on a physical stone",
+        "The deadline will definitely not change",
+        "The deadline is flexible and may be extended",
+        "The deadline was set a long time ago"
+      ],
+      "answer": 1,
+      "explanation": "'Set in stone' is an idiom meaning something is permanent and cannot be changed."
+    },
+    {
+      "id": 49,
+      "section": "listening",
+      "difficulty": "easy",
+      "question": "When a professor says 'This will be on the exam,' students should understand that:",
+      "options": [
+        "The topic is optional extra credit",
+        "The information is important and will be tested",
+        "The professor will skip this topic",
+        "Students should discuss this outside class"
+      ],
+      "answer": 1,
+      "explanation": "'This will be on the exam' directly signals that the material is important and will be assessed."
+    },
+    {
+      "id": 50,
+      "section": "listening",
+      "difficulty": "medium",
+      "question": "During a lecture, a professor says: 'Now, to elaborate on what I said earlier...' This phrase signals that the professor is about to:",
+      "options": [
+        "Introduce an entirely new topic",
+        "Contradict a previous statement",
+        "Provide more detail about something already mentioned",
+        "Summarize the entire lecture"
+      ],
+      "answer": 2,
+      "explanation": "'To elaborate' means to provide more detailed information about something already mentioned."
+    },
+    {
+      "id": 51,
+      "section": "reading",
+      "difficulty": "hard",
+      "passage": "Neuroplasticity, the brain's ability to reorganize itself by forming new neural connections, challenges the long-held belief that the adult brain is static and unchangeable. This phenomenon occurs in response to learning, experience, or after brain injury. Modern neuroscience has demonstrated that the brain retains its plasticity throughout life, though the degree of plasticity decreases with age.",
+      "question": "What misconception about the brain does the passage address?",
+      "options": [
+        "That the brain cannot recover from injury",
+        "That the adult brain is fixed and cannot change",
+        "That learning decreases with age",
+        "That neural connections only form in childhood"
+      ],
+      "answer": 1,
+      "explanation": "The passage challenges 'the long-held belief that the adult brain is static and unchangeable.'"
+    },
+    {
+      "id": 52,
+      "section": "reading",
+      "difficulty": "medium",
+      "passage": "Neuroplasticity, the brain's ability to reorganize itself by forming new neural connections, challenges the long-held belief that the adult brain is static and unchangeable. This phenomenon occurs in response to learning, experience, or after brain injury. Modern neuroscience has demonstrated that the brain retains its plasticity throughout life, though the degree of plasticity decreases with age.",
+      "question": "According to the passage, when does neuroplasticity occur?",
+      "options": [
+        "Only during childhood",
+        "Only after brain injury",
+        "In response to learning, experience, or injury",
+        "Exclusively during sleep"
+      ],
+      "answer": 2,
+      "explanation": "The passage states neuroplasticity 'occurs in response to learning, experience, or after brain injury.'"
+    },
+    {
+      "id": 53,
+      "section": "grammar",
+      "difficulty": "hard",
+      "question": "Which sentence correctly uses a gerund as the subject?",
+      "options": [
+        "To exercise regularly is beneficial for health.",
+        "Exercising regularly is beneficial for health.",
+        "Exercise regularly is beneficial for health.",
+        "The exercise regularly is beneficial for health."
+      ],
+      "answer": 1,
+      "explanation": "A gerund (-ing form) used as a subject: 'Exercising regularly' is the correct gerund phrase."
+    },
+    {
+      "id": 54,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Choose the correct sentence using 'despite':",
+      "options": [
+        "Despite she was tired, she continued studying.",
+        "Despite of being tired, she continued studying.",
+        "Despite being tired, she continued studying.",
+        "Despite that she was tired, she continued studying."
+      ],
+      "answer": 2,
+      "explanation": "'Despite' is followed by a noun or gerund, not a clause. Correct: 'Despite being tired.'"
+    },
+    {
+      "id": 55,
+      "section": "grammar",
+      "difficulty": "hard",
+      "question": "Select the sentence with correct use of 'fewer' vs. 'less':",
+      "options": [
+        "There are less students in the class today.",
+        "There are fewer students in the class today.",
+        "There is fewer students in the class today.",
+        "There is less a students in the class today."
+      ],
+      "answer": 1,
+      "explanation": "'Fewer' is used with countable nouns (students). 'Less' is for uncountable nouns."
+    },
+    {
+      "id": 56,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Which sentence correctly uses a colon?",
+      "options": [
+        "She needed: books, pens, and paper.",
+        "She needed three things: books, pens, and paper.",
+        "She: needed books, pens, and paper.",
+        "She needed books: pens, and paper."
+      ],
+      "answer": 1,
+      "explanation": "A colon follows a complete clause to introduce a list or explanation."
+    },
+    {
+      "id": 57,
+      "section": "grammar",
+      "difficulty": "hard",
+      "question": "Which sentence uses the correct reported speech?",
+      "options": [
+        "She said that she will finish the report tomorrow.",
+        "She said that she would finish the report the next day.",
+        "She said that she finishes the report tomorrow.",
+        "She said that she has finished the report tomorrow."
+      ],
+      "answer": 1,
+      "explanation": "In reported speech, 'will' becomes 'would' and 'tomorrow' becomes 'the next day.'"
+    },
+    {
+      "id": 58,
+      "section": "vocabulary",
+      "difficulty": "hard",
+      "question": "The word 'inevitable' means:",
+      "options": ["Avoidable with effort", "Impossible to prevent or avoid", "Unlikely to happen", "Desirable and welcome"],
+      "answer": 1,
+      "explanation": "'Inevitable' means certain to happen; unable to be avoided or prevented."
+    },
+    {
+      "id": 59,
+      "section": "vocabulary",
+      "difficulty": "medium",
+      "question": "What does 'mitigate' mean?",
+      "options": ["Worsen a situation", "Make less severe or serious", "Completely eliminate", "Delay indefinitely"],
+      "answer": 1,
+      "explanation": "'Mitigate' means to make something bad less severe, serious, or painful."
+    },
+    {
+      "id": 60,
+      "section": "vocabulary",
+      "difficulty": "medium",
+      "question": "Choose the correct meaning of 'impartial':",
+      "options": ["Strongly biased", "Treating all equally without favoritism", "Completely uninformed", "Emotionally invested"],
+      "answer": 1,
+      "explanation": "'Impartial' means treating all rivals or disputants equally; fair and just."
+    },
+    {
+      "id": 61,
+      "section": "reading",
+      "difficulty": "medium",
+      "passage": "The gig economy, characterized by short-term contracts and freelance work as opposed to permanent jobs, has grown substantially in recent years. Platforms like Uber, Airbnb, and Fiverr have enabled millions to earn income outside traditional employment frameworks. Advocates argue that gig work offers unprecedented flexibility, while critics point to the lack of job security, benefits, and legal protections for workers.",
+      "question": "Which of the following best describes the 'gig economy' as presented in the passage?",
+      "options": [
+        "A system based on long-term employment contracts",
+        "An economy driven by short-term and freelance work",
+        "A digital platform for traditional businesses",
+        "A government program for unemployed workers"
+      ],
+      "answer": 1,
+      "explanation": "The passage defines the gig economy as 'characterized by short-term contracts and freelance work.'"
+    },
+    {
+      "id": 62,
+      "section": "reading",
+      "difficulty": "hard",
+      "passage": "The gig economy, characterized by short-term contracts and freelance work as opposed to permanent jobs, has grown substantially in recent years. Platforms like Uber, Airbnb, and Fiverr have enabled millions to earn income outside traditional employment frameworks. Advocates argue that gig work offers unprecedented flexibility, while critics point to the lack of job security, benefits, and legal protections for workers.",
+      "question": "The word 'unprecedented' in the passage most likely means:",
+      "options": ["Common and expected", "Never done or known before", "Limited and restricted", "Well-documented"],
+      "answer": 1,
+      "explanation": "'Unprecedented' means never having happened or existed in the past."
+    },
+    {
+      "id": 63,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Select the sentence with correct capitalization:",
+      "options": [
+        "She studied english literature at king Abdullah university.",
+        "She studied English Literature at King Abdullah University.",
+        "she studied english literature at king Abdullah University.",
+        "She studied English literature at King Abdullah university."
+      ],
+      "answer": 1,
+      "explanation": "Proper nouns (names of languages, institutions) must be capitalized."
+    },
+    {
+      "id": 64,
+      "section": "grammar",
+      "difficulty": "hard",
+      "question": "Which sentence correctly uses a semicolon?",
+      "options": [
+        "She worked hard; but she failed the exam.",
+        "The lecture was interesting; it covered three major topics.",
+        "He studied; because he wanted to pass.",
+        "I enjoyed the book; that you recommended."
+      ],
+      "answer": 1,
+      "explanation": "A semicolon connects two closely related independent clauses without a conjunction."
+    },
+    {
+      "id": 65,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Choose the correct option: 'The number of students ___ increasing every year.'",
+      "options": ["are", "is", "were", "have been"],
+      "answer": 1,
+      "explanation": "'The number of' takes a singular verb: 'is increasing.'"
+    },
+    {
+      "id": 66,
+      "section": "listening",
+      "difficulty": "hard",
+      "question": "A professor concludes a lecture saying: 'We've only scratched the surface today.' This implies:",
+      "options": [
+        "The lecture covered all the essential material",
+        "The topic has much more depth than was covered",
+        "The professor made a physical scratch on the board",
+        "Students should not study this topic further"
+      ],
+      "answer": 1,
+      "explanation": "'Scratched the surface' is an idiom meaning you've only explored the most basic aspects of a topic."
+    },
+    {
+      "id": 67,
+      "section": "listening",
+      "difficulty": "medium",
+      "question": "When a student says 'I'm drawing a blank' during a presentation, they mean:",
+      "options": [
+        "They are drawing a diagram",
+        "They cannot remember or think of something",
+        "They prefer to remain silent",
+        "They are writing on a blank page"
+      ],
+      "answer": 1,
+      "explanation": "'Drawing a blank' is an idiom meaning to be unable to remember or think of something."
+    },
+    {
+      "id": 68,
+      "section": "reading",
+      "difficulty": "hard",
+      "passage": "Social media algorithms are designed to maximize user engagement by showing content that generates strong emotional responses. This mechanism, often called the 'engagement trap,' has been linked to increased political polarization, as users are consistently exposed to content that reinforces their existing beliefs. Research from MIT found that false information spreads six times faster on social media than accurate information.",
+      "question": "Based on the passage, what is the 'engagement trap'?",
+      "options": [
+        "A physical device used to capture social media users",
+        "A mechanism showing emotionally stimulating content to increase engagement",
+        "A trap set by political parties using social media",
+        "A type of content that prevents user engagement"
+      ],
+      "answer": 1,
+      "explanation": "The passage describes the 'engagement trap' as the algorithm showing emotionally stimulating content to maximize engagement."
+    },
+    {
+      "id": 69,
+      "section": "reading",
+      "difficulty": "medium",
+      "passage": "Social media algorithms are designed to maximize user engagement by showing content that generates strong emotional responses. This mechanism, often called the 'engagement trap,' has been linked to increased political polarization, as users are consistently exposed to content that reinforces their existing beliefs. Research from MIT found that false information spreads six times faster on social media than accurate information.",
+      "question": "According to MIT research mentioned in the passage, how does false information spread on social media?",
+      "options": [
+        "At the same rate as accurate information",
+        "Slower than accurate information",
+        "Six times faster than accurate information",
+        "Ten times faster than accurate information"
+      ],
+      "answer": 2,
+      "explanation": "The passage states 'false information spreads six times faster on social media than accurate information.'"
+    },
+    {
+      "id": 70,
+      "section": "vocabulary",
+      "difficulty": "hard",
+      "question": "Choose the word closest in meaning to 'eloquent':",
+      "options": ["Confused and unclear", "Fluent or persuasive in speaking or writing", "Aggressive and forceful", "Silent and reserved"],
+      "answer": 1,
+      "explanation": "'Eloquent' means fluent or persuasive in speaking or writing."
+    },
+    {
+      "id": 71,
+      "section": "vocabulary",
+      "difficulty": "medium",
+      "question": "What does 'substantial' mean?",
+      "options": ["Tiny and insignificant", "Large in size, value, or importance", "Unclear and vague", "Brief and temporary"],
+      "answer": 1,
+      "explanation": "'Substantial' means of considerable importance, size, or worth."
+    },
+    {
+      "id": 72,
+      "section": "grammar",
+      "difficulty": "hard",
+      "question": "Which option correctly completes the third conditional: 'If they ___ the warning, the accident ___ avoided.'",
+      "options": [
+        "heard / would have been",
+        "had heard / would have been",
+        "heard / had been",
+        "have heard / would be"
+      ],
+      "answer": 1,
+      "explanation": "Third conditional: 'If + past perfect, would have + past participle' for unreal past conditions."
+    },
+    {
+      "id": 73,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Select the sentence with correct word order in an indirect question:",
+      "options": [
+        "She asked where was the library.",
+        "She asked where the library was.",
+        "She asked where is the library.",
+        "She asked where the library is be."
+      ],
+      "answer": 1,
+      "explanation": "In indirect questions, the word order is subject + verb (not inverted): 'where the library was.'"
+    },
+    {
+      "id": 74,
+      "section": "reading",
+      "difficulty": "medium",
+      "passage": "The concept of emotional intelligence (EQ), introduced by psychologists Peter Salovey and John Mayer and later popularized by Daniel Goleman, refers to the ability to recognize, understand, manage, and effectively use one's own emotions and the emotions of others. Studies consistently show that individuals with high EQ outperform their peers in leadership, teamwork, and conflict resolution, often more so than those with higher cognitive intelligence (IQ).",
+      "question": "What does high emotional intelligence (EQ) primarily involve?",
+      "options": [
+        "Advanced mathematical and analytical skills",
+        "Managing and understanding emotions effectively",
+        "Memorizing facts and information quickly",
+        "Physical fitness and endurance"
+      ],
+      "answer": 1,
+      "explanation": "The passage defines EQ as 'the ability to recognize, understand, manage, and effectively use emotions.'"
+    },
+    {
+      "id": 75,
+      "section": "reading",
+      "difficulty": "hard",
+      "passage": "The concept of emotional intelligence (EQ), introduced by psychologists Peter Salovey and John Mayer and later popularized by Daniel Goleman, refers to the ability to recognize, understand, manage, and effectively use one's own emotions and the emotions of others. Studies consistently show that individuals with high EQ outperform their peers in leadership, teamwork, and conflict resolution, often more so than those with higher cognitive intelligence (IQ).",
+      "question": "What can be inferred from the passage about EQ vs. IQ in professional settings?",
+      "options": [
+        "IQ is always more important than EQ in the workplace",
+        "EQ may matter more than IQ for success in certain professional areas",
+        "EQ and IQ are the same concept",
+        "Neither EQ nor IQ affects professional performance"
+      ],
+      "answer": 1,
+      "explanation": "The passage says individuals with high EQ 'often outperform' those with higher IQ in leadership and teamwork."
+    },
+    {
+      "id": 76,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Choose the correct possessive form: 'That is the book belonging to James.'",
+      "options": ["James book", "James's book", "James' book", "Both B and C are acceptable"],
+      "answer": 3,
+      "explanation": "Both 'James's' and 'James'' are accepted forms for singular possessives ending in 's.'"
+    },
+    {
+      "id": 77,
+      "section": "vocabulary",
+      "definition": "To formally put an end to (a system, practice, or institution)",
+      "difficulty": "hard",
+      "question": "What does 'abolish' mean?",
+      "options": ["To establish firmly", "To formally end a system or practice", "To modify slightly", "To temporarily suspend"],
+      "answer": 1,
+      "explanation": "'Abolish' means to formally put an end to a system, practice, or institution."
+    },
+    {
+      "id": 78,
+      "section": "vocabulary",
+      "difficulty": "medium",
+      "question": "Choose the word that means 'to make something seem less important than it really is':",
+      "options": ["Exaggerate", "Downplay", "Emphasize", "Clarify"],
+      "answer": 1,
+      "explanation": "'Downplay' means to represent as less important than it actually is."
+    },
+    {
+      "id": 79,
+      "section": "grammar",
+      "difficulty": "hard",
+      "question": "Which sentence uses a dangling participle?",
+      "options": [
+        "Confused by the question, the student asked for clarification.",
+        "Running to catch the bus, his bag fell off.",
+        "After finishing the report, she submitted it to her manager.",
+        "Having studied all night, he felt prepared for the exam."
+      ],
+      "answer": 1,
+      "explanation": "'Running to catch the bus' (his bag fell off) — the bag wasn't running. This is a dangling participle."
+    },
+    {
+      "id": 80,
+      "section": "listening",
+      "difficulty": "hard",
+      "question": "A professor says: 'This is a double-edged sword.' In context, this idiom means:",
+      "options": [
+        "A physical weapon with two edges",
+        "A situation that has both advantages and disadvantages",
+        "A very sharp argument",
+        "An ancient historical discovery"
+      ],
+      "answer": 1,
+      "explanation": "'Double-edged sword' is an idiom for something that has both positive and negative consequences."
+    },
+    {
+      "id": 81,
+      "section": "reading",
+      "difficulty": "easy",
+      "passage": "Sleep is essential for physical and mental health. During sleep, the body repairs tissues, synthesizes proteins, and releases growth hormones. The brain consolidates memories and processes information gathered during the day. Adults require between 7 and 9 hours of sleep per night for optimal functioning. Chronic sleep deprivation has been linked to obesity, cardiovascular disease, diabetes, and impaired cognitive function.",
+      "question": "According to the passage, how many hours of sleep do adults need nightly?",
+      "options": ["5 to 7 hours", "7 to 9 hours", "9 to 11 hours", "6 to 8 hours"],
+      "answer": 1,
+      "explanation": "The passage explicitly states 'Adults require between 7 and 9 hours of sleep per night.'"
+    },
+    {
+      "id": 82,
+      "section": "reading",
+      "difficulty": "medium",
+      "passage": "Sleep is essential for physical and mental health. During sleep, the body repairs tissues, synthesizes proteins, and releases growth hormones. The brain consolidates memories and processes information gathered during the day. Adults require between 7 and 9 hours of sleep per night for optimal functioning. Chronic sleep deprivation has been linked to obesity, cardiovascular disease, diabetes, and impaired cognitive function.",
+      "question": "The word 'consolidates' in the passage means:",
+      "options": ["Erases completely", "Strengthens and makes more solid", "Creates randomly", "Disrupts and scatters"],
+      "answer": 1,
+      "explanation": "'Consolidates' means to make stronger or more solid by combining or unifying."
+    },
+    {
+      "id": 83,
+      "section": "grammar",
+      "difficulty": "easy",
+      "question": "Choose the sentence with the correct use of 'its' vs 'it's':",
+      "options": [
+        "The dog wagged it's tail happily.",
+        "Its raining heavily outside.",
+        "The company increased its profits last quarter.",
+        "It's tail was bushy and long."
+      ],
+      "answer": 2,
+      "explanation": "'Its' is the possessive form (belonging to it). 'It's' = it is. 'The company increased its profits' is correct."
+    },
+    {
+      "id": 84,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Select the correct transition word: 'She studied all night; ___, she scored perfectly on the exam.'",
+      "options": ["nevertheless", "consequently", "however", "alternatively"],
+      "answer": 1,
+      "explanation": "'Consequently' shows cause and effect: studying led to a perfect score."
+    },
+    {
+      "id": 85,
+      "section": "vocabulary",
+      "difficulty": "hard",
+      "question": "What does 'paradox' mean?",
+      "options": [
+        "A statement that seems contradictory but may reveal a truth",
+        "A simple mathematical equation",
+        "A well-established scientific fact",
+        "A type of logical argument"
+      ],
+      "answer": 0,
+      "explanation": "A 'paradox' is a statement that appears self-contradictory but may contain a deeper truth."
+    },
+    {
+      "id": 86,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Which sentence correctly uses parallel structure?",
+      "options": [
+        "She likes reading, to write, and swimming.",
+        "She likes reading, writing, and swimming.",
+        "She likes to read, writing, and swim.",
+        "She likes read, write, and to swim."
+      ],
+      "answer": 1,
+      "explanation": "Parallel structure requires all items in a list to be in the same grammatical form: gerunds here."
+    },
+    {
+      "id": 87,
+      "section": "reading",
+      "difficulty": "hard",
+      "passage": "The placebo effect refers to the phenomenon where patients experience real improvements in their conditions after receiving treatments with no active pharmacological components. This effect demonstrates the powerful influence of the mind over the body. In clinical trials, placebos consistently produce measurable physiological changes, including altered brain chemistry and immune system responses, suggesting that belief in treatment effectiveness can activate genuine healing mechanisms.",
+      "question": "What does the passage suggest about the relationship between belief and physical health?",
+      "options": [
+        "Belief has no scientific basis in healthcare",
+        "Belief in treatment effectiveness can activate real healing processes",
+        "All medical treatments are simply placebo effects",
+        "The placebo effect only works in clinical settings"
+      ],
+      "answer": 1,
+      "explanation": "The passage states 'belief in treatment effectiveness can activate genuine healing mechanisms.'"
+    },
+    {
+      "id": 88,
+      "section": "vocabulary",
+      "difficulty": "medium",
+      "question": "What is the meaning of 'catalyst'?",
+      "options": [
+        "Something that prevents change",
+        "Something that speeds up or triggers a process",
+        "A detailed list or record",
+        "A type of chemical compound"
+      ],
+      "answer": 1,
+      "explanation": "A 'catalyst' is something that causes or accelerates a change or event."
+    },
+    {
+      "id": 89,
+      "section": "grammar",
+      "difficulty": "hard",
+      "question": "Identify the correct use of 'whom':",
+      "options": [
+        "Who did you give the award to?",
+        "Whom did you give the award to?",
+        "To who did you give the award?",
+        "Who the award was given to?"
+      ],
+      "answer": 1,
+      "explanation": "'Whom' is the object form: 'you gave the award to whom?' — so 'Whom did you give the award to?' is correct."
+    },
+    {
+      "id": 90,
+      "section": "listening",
+      "difficulty": "easy",
+      "question": "When a professor says 'to make a long story short,' they are about to:",
+      "options": [
+        "Tell a very long and detailed story",
+        "Summarize something briefly",
+        "Change the subject completely",
+        "Ask students a question"
+      ],
+      "answer": 1,
+      "explanation": "'To make a long story short' is an idiom meaning to summarize or tell something briefly."
+    },
+    {
+      "id": 91,
+      "section": "reading",
+      "difficulty": "medium",
+      "passage": "Urban heat islands (UHIs) occur when cities experience significantly higher temperatures than surrounding rural areas due to human activities and the built environment. Dark surfaces like asphalt absorb heat, while buildings trap warmth and reduce airflow. The lack of vegetation further removes a natural cooling mechanism. Studies show that some cities can be 7°C warmer than nearby rural regions, contributing to increased energy consumption and health risks.",
+      "question": "What primarily causes the Urban Heat Island effect according to the passage?",
+      "options": [
+        "Proximity to deserts and hot climates",
+        "Human activities and the built environment",
+        "Increased air pollution from factories",
+        "Changes in global wind patterns"
+      ],
+      "answer": 1,
+      "explanation": "The passage states UHIs occur 'due to human activities and the built environment.'"
+    },
+    {
+      "id": 92,
+      "section": "vocabulary",
+      "difficulty": "medium",
+      "question": "The word 'consensus' means:",
+      "options": [
+        "Strong disagreement among parties",
+        "General agreement or collective opinion",
+        "A formal written contract",
+        "The act of voting on an issue"
+      ],
+      "answer": 1,
+      "explanation": "'Consensus' means a general agreement among a group of people."
+    },
+    {
+      "id": 93,
+      "section": "grammar",
+      "difficulty": "hard",
+      "question": "Which sentence correctly uses an appositive?",
+      "options": [
+        "My brother, who is a doctor he works in Riyadh.",
+        "My brother, a doctor, works in Riyadh.",
+        "My brother is a doctor, works in Riyadh.",
+        "My brother a doctor works in Riyadh."
+      ],
+      "answer": 1,
+      "explanation": "An appositive renames or explains a noun: 'My brother, a doctor, works in Riyadh' — correctly set off by commas."
+    },
+    {
+      "id": 94,
+      "section": "reading",
+      "difficulty": "hard",
+      "passage": "The concept of 'carbon footprint' refers to the total amount of greenhouse gases, primarily carbon dioxide, generated by human activities. Transportation, energy consumption, and food production are the main contributors. The average global citizen produces approximately 4 tons of CO2 annually, though this varies significantly by country. Individuals in developed nations often have footprints 5-10 times larger than those in developing countries.",
+      "question": "What can be inferred about the relationship between economic development and carbon footprints?",
+      "options": [
+        "Developed nations produce smaller carbon footprints",
+        "Economic development typically correlates with larger carbon footprints",
+        "Carbon footprints are equal across all nations",
+        "Developing countries produce more CO2 than developed ones"
+      ],
+      "answer": 1,
+      "explanation": "Developed nations have footprints '5-10 times larger' than developing countries, implying development increases footprints."
+    },
+    {
+      "id": 95,
+      "section": "grammar",
+      "difficulty": "medium",
+      "question": "Choose the correct sentence using 'used to':",
+      "options": [
+        "She is used to wake up early every day.",
+        "She used to waking up early every day.",
+        "She used to wake up early every day.",
+        "She is used to woke up early every day."
+      ],
+      "answer": 2,
+      "explanation": "'Used to' + base verb describes a past habit that no longer exists: 'used to wake up.'"
+    },
+    {
+      "id": 96,
+      "section": "vocabulary",
+      "difficulty": "hard",
+      "question": "What does 'paradigm shift' mean?",
+      "options": [
+        "A minor adjustment to existing beliefs",
+        "A fundamental change in the underlying assumptions or framework",
+        "A temporary trend in a field",
+        "A type of scientific experiment"
+      ],
+      "answer": 1,
+      "explanation": "A 'paradigm shift' is a fundamental change in approach or underlying assumptions in a field."
+    },
+    {
+      "id": 97,
+      "section": "grammar",
+      "difficulty": "easy",
+      "question": "Select the correct sentence:",
+      "options": [
+        "There is alot of information available online.",
+        "There is a lot of information available online.",
+        "There is allot of information available online.",
+        "There is a-lot of information available online."
+      ],
+      "answer": 1,
+      "explanation": "'A lot' is two words. 'Alot' and 'allot' are incorrect spellings/uses in this context."
+    },
+    {
+      "id": 98,
+      "section": "vocabulary",
+      "difficulty": "medium",
+      "question": "What does 'plausible' mean?",
+      "options": [
+        "Clearly impossible", "Seeming reasonable or probable",
+        "Completely certain", "Deliberately misleading"
+      ],
+      "answer": 1,
+      "explanation": "'Plausible' means seeming reasonable or probable; appearing worthy of belief."
+    },
+    {
+      "id": 99,
+      "section": "listening",
+      "difficulty": "medium",
+      "question": "A student says: 'The lecture went over my head.' This expression means:",
+      "options": [
+        "The lecture was too short",
+        "The student was physically tall",
+        "The content was too difficult to understand",
+        "The lecture was extremely interesting"
+      ],
+      "answer": 2,
+      "explanation": "'Went over my head' means the content was too complex or difficult to understand."
+    },
+    {
+      "id": 100,
+      "section": "reading",
+      "difficulty": "medium",
+      "passage": "Biomimicry is a field of science that seeks to apply designs and processes found in nature to solve human challenges. The concept is based on the premise that millions of years of evolution have produced highly efficient solutions to complex problems. For example, Velcro was inspired by the way burrs stick to animal fur, and the bullet train was redesigned based on the aerodynamic beak of the kingfisher bird to reduce noise and increase speed.",
+      "question": "What is the fundamental principle behind biomimicry?",
+      "options": [
+        "Using advanced computer modeling to design new products",
+        "Applying nature's evolutionary solutions to human challenges",
+        "Studying ancient human inventions and modernizing them",
+        "Replacing natural materials with synthetic alternatives"
+      ],
+      "answer": 1,
+      "explanation": "The passage states biomimicry is based on 'evolution having produced highly efficient solutions.'"
+    }
+  ]
+}
