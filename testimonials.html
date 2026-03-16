@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="قصص نجاح طلاب أكاديمية عايد — طلاب حققوا أهدافهم في اختبار STEP 2026." />
+  <title>قصص النجاح | أكاديمية عايد — STEP 2026</title>
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+  <style>
+    .testimonials-page { padding: 100px 0 80px; }
+    .testi-hero {
+      text-align: center;
+      padding: 60px 20px 50px;
+      background: linear-gradient(135deg, rgba(212,168,67,0.06), transparent);
+      border-bottom: 1px solid var(--border-gold);
+      margin-bottom: 60px;
+    }
+    .testimonial-card {
+      background: var(--bg-card2);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: var(--transition);
+      height: 100%;
+    }
+    .testimonial-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-gold);
+    }
+    .testimonial-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .testimonial-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin: 14px 0;
+      font-style: italic;
+    }
+    .stars { color: var(--gold); letter-spacing: 2px; font-size: 0.9rem; margin-top: 8px; }
+    .improvement-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(212,168,67,0.15), rgba(212,168,67,0.05));
+      border: 1px solid var(--border-gold);
+      border-radius: 100px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .stats-banner {
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 40px 0;
+      margin-bottom: 60px;
+    }
+    .video-placeholder {
+      background: var(--bg-card2);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .video-placeholder:hover {
+      border-color: var(--border-gold);
+      background: rgba(212,168,67,0.03);
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      justify-content: center;
+    }
+    .filter-tab {
+      padding: 7px 18px;
+      border-radius: 100px;
+      border: 1.5px solid var(--border-glass);
+      background: none;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+    .filter-tab:hover, .filter-tab.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(212,168,67,0.08);
+    }
+    .testi-card-hidden { display: none !important; }
+    .score-change {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-logo">🎓 أكاديمية عايد</div>
+  <div class="loader-spinner"></div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div style="display:flex;align-items:center;gap:12px;width:100%;max-width:1100px;margin:0 auto">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🎓</div>
+      <div>
+        <div style="font-size:0.95rem;line-height:1">أكاديمية <span>عايد</span></div>
+        <div style="font-size:0.7rem;color:var(--text-muted);font-weight:400">الرسمية | STEP 2026</div>
+      </div>
+    </a>
+    <ul class="nav-links" style="margin-right:auto;margin-left:0">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="index.html#step-info">عن STEP</a></li>
+      <li><a href="course-content.html">الدورة</a></li>
+      <li><a href="testimonials.html" class="active">آراء الطلاب</a></li>
+      <li><a href="faq.html">الأسئلة الشائعة</a></li>
+    </ul>
+    <a href="level-test.html" class="btn btn-primary btn-sm btn-nav-cta">🎯 ابدأ اختبار المستوى</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="القائمة">☰</button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">الرئيسية</a>
+  <a href="index.html#step-info">عن اختبار STEP</a>
+  <a href="course-content.html">تفاصيل الدورة</a>
+  <a href="testimonials.html">آراء الطلاب</a>
+  <a href="faq.html">الأسئلة الشائعة</a>
+  <a href="level-test.html" style="color:var(--gold);font-weight:700">🎯 ابدأ اختبار تحديد المستوى</a>
+</div>
+
+<!-- Hero -->
+<div class="testi-hero">
+  <div class="section-badge" style="margin:0 auto 16px">⭐ قصص النجاح الحقيقية</div>
+  <h1 style="font-size:2rem;margin-bottom:12px">طلاب <span class="gradient-text">غيّروا مساراتهم</span></h1>
+  <p style="color:var(--text-muted);max-width:560px;margin:0 auto;font-size:0.93rem;line-height:1.8">
+    أكثر من 3200 طالب استفادوا من منهج أكاديمية عايد وحققوا درجاتهم المستهدفة في STEP. 
+    هذه قصصهم الحقيقية.
+  </p>
+</div>
+
+<!-- إحصائيات -->
+<div class="stats-banner">
+  <div class="container">
+    <div class="grid grid-4" style="text-align:center">
+      <div class="animate-on-scroll">
+        <div class="stat-number" style="font-size:2.5rem;color:var(--gold)" data-target="3200" data-suffix="+">0</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);margin-top:6px">طالب استفاد</div>
+      </div>
+      <div class="animate-on-scroll" style="animation-delay:0.1s">
+        <div class="stat-number" style="font-size:2.5rem;color:var(--gold)" data-target="94" data-suffix="%">0</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);margin-top:6px">نسبة الرضا</div>
+      </div>
+      <div class="animate-on-scroll" style="animation-delay:0.2s">
+        <div class="stat-number" style="font-size:2.5rem;color:var(--gold)" data-target="28" data-suffix=" نقطة">0</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);margin-top:6px">متوسط التحسين</div>
+      </div>
+      <div class="animate-on-scroll" style="animation-delay:0.3s">
+        <div class="stat-number" style="font-size:2.5rem;color:var(--gold)" data-target="7" data-suffix=" سنوات">0</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);margin-top:6px">خبرة متخصصة</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="padding-bottom:80px">
+
+  <!-- فلاتر -->
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="all" onclick="filterTestimonials('all', this)">الكل</button>
+    <button class="filter-tab" data-filter="university" onclick="filterTestimonials('university', this)">القبول الجامعي</button>
+    <button class="filter-tab" data-filter="scholarship" onclick="filterTestimonials('scholarship', this)">الابتعاث</button>
+    <button class="filter-tab" data-filter="employment" onclick="filterTestimonials('employment', this)">التوظيف</button>
+    <button class="filter-tab" data-filter="exemption" onclick="filterTestimonials('exemption', this)">الإعفاء الأكاديمي</button>
+    <button class="filter-tab" data-filter="grad" onclick="filterTestimonials('grad', this)">الدراسات العليا</button>
+  </div>
+
+  <!-- الشهادات -->
+  <div class="grid grid-3" style="gap:20px" id="testimonials-grid">
+
+    <!-- 1 -->
+    <div class="testimonial-card animate-on-scroll" data-category="university">
+      <div class="d-flex align-center gap-1">
+        <div class="testimonial-avatar">🧑</div>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem">محمد العتيبي</div>
+          <div style="font-size:0.78rem;color:var(--gold)">الرياض — قبول جامعي ✅</div>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "كنت أفشل في قسم الاستيعاب القرائي باستمرار — أنهي الوقت دون إنهاء الأسئلة. بعد تعلّم تكتيكة اسما أصبحت أحل الأسئلة بثقة وبوقت أقل بكثير. رفعت درجتي 32 نقطة في شهر واحد وقُبلت في تخصصي المفضل."
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="improvement-badge">📈 +32 نقطة</span>
+        <span class="badge badge-green">جامعة الملك سعود</span>
+      </div>
+      <div class="score-change">58 → 90</div>
+    </div>
+
+    <!-- 2 -->
+    <div class="testimonial-card animate-on-scroll" data-category="scholarship" style="animation-delay:0.1s">
+      <div class="d-flex align-center gap-1">
+        <div class="testimonial-avatar">👩</div>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem">نورة السبيعي</div>
+          <div style="font-size:0.78rem;color:var(--gold)">جدة — ابتعاث لكندا ✅</div>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "أكاديمية عايد غيّرت نظرتي لاختبار STEP. الخطة الدراسية المخصصة كانت دقيقة جداً وتعالج نقاط ضعفي الفعلية لا نقاط ضعف شخص آخر. ابتعثت لكندا بفضل درجتي الجديدة وأنا لا أصدق أحياناً كيف تغير مساري."
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="improvement-badge">📈 +41 نقطة</span>
+        <span class="badge badge-blue">مبتعثة لكندا 🍁</span>
+      </div>
+      <div class="score-change">48 → 89</div>
+    </div>
+
+    <!-- 3 -->
+    <div class="testimonial-card animate-on-scroll" data-category="employment" style="animation-delay:0.2s">
+      <div class="d-flex align-center gap-1">
+        <div class="testimonial-avatar">🧑</div>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem">فيصل الزهراني</div>
+          <div style="font-size:0.78rem;color:var(--gold)">الدمام — توظيف ✅</div>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "التحليل التفصيلي بعد الاختبار كان صادماً — كشف أنني أهدر وقتاً كثيراً في القواعد البسيطة بدلاً من التركيز على الأكاديمية. ركّزت على نقاط ضعفي الحقيقية وحصلت على الدرجة التي تؤهلني للوظيفة التي كنت أحلم بها منذ 3 سنوات."
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="improvement-badge">📈 +27 نقطة</span>
+        <span class="badge badge-green">وظيفته المستهدفة ✓</span>
+      </div>
+      <div class="score-change">61 → 88</div>
+    </div>
+
+    <!-- 4 -->
+    <div class="testimonial-card animate-on-scroll" data-category="exemption">
+      <div class="d-flex align-center gap-1">
+        <div class="testimonial-avatar">👩</div>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem">هند الشمري</div>
+          <div style="font-size:0.78rem;color:var(--gold)">تبوك — إعفاء أكاديمي ✅</div>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "خطة الـ PDF التي نزّلتها بعد الاختبار كانت دقيقة ومحفزة بشكل غير عادي. تابعتها يوماً بيوم وحصلت على درجة أعفتني من مادتين في الجامعة. كل ريال أنفقته كان استثماراً يستحق."
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="improvement-badge">📈 +35 نقطة</span>
+        <span class="badge badge-blue">إعفاء من مادتين 🏆</span>
+      </div>
+      <div class="score-change">52 → 87</div>
+    </div>
+
+    <!-- 5 -->
+    <div class="testimonial-card animate-on-scroll" data-category="grad" style="animation-delay:0.1s">
+      <div class="d-flex align-center gap-1">
+        <div class="testimonial-avatar">🧑</div>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem">عبدالله القحطاني</div>
+          <div style="font-size:0.78rem;color:var(--gold)">مكة المكرمة — دراسات عليا ✅</div>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "المنصة تجربة فريدة — الاختبار يعكس الاختبار الحقيقي تماماً. شعرت بالفرق يوم الاختبار الرسمي؛ كانت الأسئلة مألوفة وأسلوب التفكير نفسه. حققت درجة قبولي في برنامج الدراسات العليا."
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="improvement-badge">📈 +38 نقطة</span>
+        <span class="badge badge-green">دراسات عليا ✓</span>
+      </div>
+      <div class="score-change">50 → 88</div>
+    </div>
+
+    <!-- 6 -->
+    <div class="testimonial-card animate-on-scroll" data-category="scholarship" style="animation-delay:0.2s">
+      <div class="d-flex align-center gap-1">
+        <div class="testimonial-avatar">👩</div>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem">ريم البقمي</div>
+          <div style="font-size:0.78rem;color:var(--gold)">أبها — ابتعاث لأستراليا ✅</div>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "لم أصدق أن اختباراً مجانياً يمكنه إعطائي تحليلاً بهذا المستوى من الدقة. الأكاديمية صادقة وشفافة وتحترم وقت الطالب. النتائج تتكلم عن نفسها."
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="improvement-badge">📈 +29 نقطة</span>
+        <span class="badge badge-blue">مبتعثة لأستراليا 🦘</span>
+      </div>
+      <div class="score-change">59 → 88</div>
+    </div>
+
+    <!-- 7 -->
+    <div class="testimonial-card animate-on-scroll" data-category="university">
+      <div class="d-flex align-center gap-1">
+        <div class="testimonial-avatar">🧑</div>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem">خالد الحربي</div>
+          <div style="font-size:0.78rem;color:var(--gold)">القصيم — قبول جامعي ✅</div>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "جربت منصات كثيرة قبل أكاديمية عايد لكن لم يساعدني أي منها فعلياً. هنا الفرق في التشخيص الدقيق — يعرفون تماماً أين يجب أن تُركّز جهدك. رفعت درجتي بشكل لم أتوقعه."
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="improvement-badge">📈 +33 نقطة</span>
+        <span class="badge badge-gold">جامعة القصيم</span>
+      </div>
+      <div class="score-change">55 → 88</div>
+    </div>
+
+    <!-- 8 -->
+    <div class="testimonial-card animate-on-scroll" data-category="employment" style="animation-delay:0.1s">
+      <div class="d-flex align-center gap-1">
+        <div class="testimonial-avatar">👩</div>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem">سارة المطيري</div>
+          <div style="font-size:0.78rem;color:var(--gold)">الرياض — توظيف حكومي ✅</div>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "كنت أعاني من قسم القواعد النحوية بشدة. الدورة المكثفة أعطتني مفاتيح التفكير السليم للإجابة على أسئلة التراكيب بدلاً من الحفظ العشوائي. النتيجة كانت رائعة وحصلت على التعيين."
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="improvement-badge">📈 +24 نقطة</span>
+        <span class="badge badge-green">تعيين حكومي ✓</span>
+      </div>
+      <div class="score-change">64 → 88</div>
+    </div>
+
+    <!-- 9 -->
+    <div class="testimonial-card animate-on-scroll" data-category="scholarship" style="animation-delay:0.2s">
+      <div class="d-flex align-center gap-1">
+        <div class="testimonial-avatar">🧑</div>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem">يوسف السلمي</div>
+          <div style="font-size:0.78rem;color:var(--gold)">الدمام — ابتعاث للمملكة المتحدة ✅</div>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "رسوم الدورة كانت أفضل استثمار قدمته لنفسي. متوسط تحسين 40 نقطة في الاستيعاب القرائي وحده! فهمت في الدورة ما لم أفهمه في 3 سنوات دراسة. أنا الآن في بريطانيا وأنا سعيد جداً بالقرار."
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="improvement-badge">📈 +45 نقطة</span>
+        <span class="badge badge-blue">مبتعث للمملكة المتحدة 🇬🇧</span>
+      </div>
+      <div class="score-change">44 → 89</div>
+    </div>
+
+    <!-- 10 -->
+    <div class="testimonial-card animate-on-scroll" data-category="university">
+      <div class="d-flex align-center gap-1">
+        <div class="testimonial-avatar">👩</div>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem">لمياء العنزي</div>
+          <div style="font-size:0.78rem;color:var(--gold)">حائل — قبول جامعي ✅</div>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "كنت أتوقع تحسناً بسيطاً لكن النتيجة فاقت توقعاتي. الاختبار التقييمي أوجدني في خارطة واضحة لما أحتاجه فعلاً. ثلاثة أسابيع من الدراسة المركّزة وفق الخطة المخصصة أحدثت فرقاً كبيراً."
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="improvement-badge">📈 +30 نقطة</span>
+        <span class="badge badge-gold">جامعة حائل</span>
+      </div>
+      <div class="score-change">57 → 87</div>
+    </div>
+
+    <!-- 11 -->
+    <div class="testimonial-card animate-on-scroll" data-category="grad" style="animation-delay:0.1s">
+      <div class="d-flex align-center gap-1">
+        <div class="testimonial-avatar">🧑</div>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem">عمر الشهراني</div>
+          <div style="font-size:0.78rem;color:var(--gold)">أبها — دراسات عليا ✅</div>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "أكملت دكتوراه في البيولوجيا لكن كان لسان الإنجليزي يعيق طموحاتي في الابتعاث للدراسات العليا. أكاديمية عايد ساعدتني على فهم اختبار STEP من زاوية مختلفة — من زاوية القياس لا اللغة فقط."
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="improvement-badge">📈 +36 نقطة</span>
+        <span class="badge badge-blue">دراسات عليا ✓</span>
+      </div>
+      <div class="score-change">51 → 87</div>
+    </div>
+
+    <!-- 12 -->
+    <div class="testimonial-card animate-on-scroll" data-category="exemption" style="animation-delay:0.2s">
+      <div class="d-flex align-center gap-1">
+        <div class="testimonial-avatar">👩</div>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem">منى القرني</div>
+          <div style="font-size:0.78rem;color:var(--gold)">جدة — إعفاء أكاديمي ✅</div>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        "أنهيت الاختبار التقييمي وكانت نتيجتي 45%. الخطة الدراسية التي حصلت عليها بعده كانت مفصّلة لدرجة أنني قضيت أول جلسة فقط في حل 30 سؤالاً من قسم المفردات كما نصحتني. بعد 4 أسابيع حصلت على إعفاء."
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="improvement-badge">📈 +42 نقطة</span>
+        <span class="badge badge-green">إعفاء جامعي ✓</span>
+      </div>
+      <div class="score-change">45 → 87</div>
+    </div>
+
+  </div><!-- /grid -->
+
+  <!-- CTA -->
+  <div style="text-align:center;margin-top:60px;padding:50px 20px;background:linear-gradient(135deg,rgba(212,168,67,0.08),rgba(212,168,67,0.02));border-radius:var(--radius-xl);border:1px solid var(--border-gold)" class="animate-on-scroll">
+    <div style="font-size:3rem;margin-bottom:16px">🚀</div>
+    <h2 class="section-title">ابدأ قصة نجاحك اليوم</h2>
+    <p style="color:var(--text-muted);max-width:480px;margin:12px auto 32px;font-size:0.93rem;line-height:1.8">
+      انضم لآلاف الطلاب الذين غيّروا مساراتهم بخطة دراسية مخصصة وتدريب متقدم
+    </p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="level-test.html" class="btn btn-primary btn-lg btn-pulse">🎯 ابدأ الاختبار المجاني</a>
+      <a href="course-content.html" class="btn btn-outline btn-lg">📚 استعرض الدورة</a>
+    </div>
+    <div style="font-size:0.78rem;color:var(--text-muted);margin-top:14px">
+      ✅ مجاني 100% &nbsp;&nbsp; ✅ نتيجة فورية &nbsp;&nbsp; ✅ خطة مخصصة
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:12px">
+          <div class="logo-icon">🎓</div>
+          <div><div style="font-size:1rem">أكاديمية <span style="color:var(--gold)">عايد</span> الرسمية</div></div>
+        </div>
+        <p>منصة تعليمية متخصصة في إعداد الطلاب لاختبار STEP.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">روابط سريعة</div>
+        <ul class="footer-links">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="level-test.html">اختبار تحديد المستوى</a></li>
+          <li><a href="course-content.html">محتوى الدورة</a></li>
+          <li><a href="faq.html">الأسئلة الشائعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">القانونية</div>
+        <ul class="footer-links">
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="terms.html">الشروط والأحكام</a></li>
+          <li><a href="refund.html">سياسة الاسترداد</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">تواصل معنا</div>
+        <ul class="footer-links">
+          <li><a href="https://t.me/Ayed_Academy_2026" target="_blank" rel="noopener">📱 تيليجرام الأكاديمية</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 أكاديمية عايد الرسمية — جميع الحقوق محفوظة</div>
+      <div><a href="https://t.me/Ayed_Academy_2026" target="_blank" rel="noopener" style="color:var(--text-muted)">📱 @Ayed_Academy_2026</a></div>
+    </div>
+  </div>
+</footer>
+
+<div id="floating-assistant">
+  <button class="fab-btn" id="fab-btn" aria-label="المساعد الرسمي">🎓</button>
+  <div class="fab-panel" id="fab-panel">
+    <div class="fab-panel-header">
+      <span class="icon">🤝</span>
+      <div>
+        <div class="fab-panel-title">المساعد الرسمي</div>
+        <div class="fab-panel-subtitle">خدمة تسجيل أكاديمية عايد</div>
+      </div>
+    </div>
+    <div class="fab-links">
+      <a href="level-test.html" class="fab-link">🎯 ابدأ اختبار تحديد المستوى</a>
+      <a href="register.html" class="fab-link">✍️ كيفية التسجيل والدفع</a>
+      <a href="https://t.me/Ayed_Academy_2026" target="_blank" rel="noopener" class="fab-link">💬 تواصل عبر تيليجرام</a>
+    </div>
+    <a href="level-test.html" class="btn btn-primary btn-sm btn-full">🚀 ابدأ الاختبار المجاني</a>
+  </div>
+</div>
+
+<div id="trust-toast"></div>
+<script src="assets/js/main.js"></script>
+<script>
+'use strict';
+function filterTestimonials(category, btn) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('#testimonials-grid .testimonial-card').forEach(card => {
+    const cat = card.dataset.category;
+    card.classList.toggle('testi-card-hidden', category !== 'all' && cat !== category);
+  });
+}
+</script>
+</body>
+</html>

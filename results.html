@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نتائج اختبار STEP | أكاديمية عايد</title>
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    /* ---- صفحة النتائج ---- */
+    .results-page { padding-top: 30px; padding-bottom: 80px; }
+
+    /* دائرة النتيجة المتحركة */
+    .score-circle-wrap {
+      position: relative;
+      width: 180px; height: 180px;
+      margin: 0 auto 24px;
+    }
+    .score-svg {
+      transform: rotate(-90deg);
+    }
+    .score-track {
+      fill: none;
+      stroke: rgba(255,255,255,0.06);
+      stroke-width: 12;
+    }
+    .score-fill {
+      fill: none;
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 502;
+      stroke-dashoffset: 502;
+      transition: stroke-dashoffset 2s cubic-bezier(0.4,0,0.2,1);
+    }
+    .score-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-number {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .score-out {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* أقسام التحليل */
+    .section-analysis-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .section-name-col {
+      min-width: 130px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-silver);
+    }
+    .section-bar-col {
+      flex: 1;
+      min-width: 120px;
+    }
+    .section-pct-col {
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-width: 40px;
+      text-align: center;
+    }
+
+    /* بطاقات الخطة الدراسية */
+    .plan-day-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 10px;
+      transition: var(--transition);
+    }
+    .plan-day-card:hover { border-color: var(--border-gold); }
+    .plan-day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .plan-day-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+    .plan-day-hours {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: rgba(212,168,67,0.08);
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+    .plan-task {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 7px;
+      font-size: 0.84rem;
+      color: var(--text-silver);
+    }
+    .plan-task-icon { flex-shrink: 0; font-size: 0.9rem; }
+
+    /* بطاقة العرض المخصوم */
+    .offer-card {
+      background: linear-gradient(135deg, rgba(212,168,67,0.1), rgba(212,168,67,0.03));
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .offer-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(212,168,67,0.06) 0%, transparent 50%);
+      animation: rotateSlow 15s linear infinite;
+    }
+    @keyframes rotateSlow { to { transform: rotate(360deg); } }
+    .offer-card > * { position: relative; z-index: 1; }
+
+    .offer-original {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+    .offer-price {
+      font-size: 3rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .offer-currency {
+      font-size: 1.2rem;
+      color: var(--gold);
+      font-weight: 700;
+      -webkit-text-fill-color: var(--gold);
+    }
+    .offer-discount-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      color: white;
+      padding: 5px 16px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+    .countdown-wrap {
+      background: rgba(0,0,0,0.2);
+      border-radius: var(--radius-md);
+      padding: 12px 20px;
+      margin: 16px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .countdown-block { text-align: center; }
+    .countdown-num {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      display: block;
+      font-family: monospace;
+      min-width: 40px;
+    }
+    .countdown-label { font-size: 0.68rem; color: var(--text-muted); }
+    .countdown-sep { font-size: 1.5rem; color: var(--gold); font-weight: 700; margin-bottom: 12px; }
+
+    /* مراجعة الأسئلة */
+    .review-item {
+      background: var(--bg-card2);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .review-item.skipped { border-color: rgba(255,165,0,0.25); }
+    .review-item.wrong { border-color: rgba(239,68,68,0.25); }
+    .review-question {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.6;
+    }
+    .review-answers {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .review-ans-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.82rem;
+      direction: ltr;
+      text-align: left;
+    }
+    .review-explanation {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: rgba(212,168,67,0.06);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      direction: ltr;
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    /* تبويبات */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(255,255,255,0.04);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--bg-card2);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+    /* طباعة PDF */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; color: black; }
+      .offer-card { display: none; }
+      .results-page { padding: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .section-name-col { min-width: 100px; font-size: 0.8rem; }
+      .countdown-wrap { flex-wrap: wrap; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- شاشة التحميل -->
+<div id="page-loader">
+  <div class="loader-logo">🎓 جاري معالجة نتائجك...</div>
+  <div class="loader-spinner"></div>
+</div>
+
+<!-- شريط التنقل البسيط -->
+<nav class="navbar no-print" id="navbar">
+  <div style="display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1100px;margin:0 auto">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🎓</div>
+      <div>
+        <div style="font-size:0.9rem">أكاديمية <span>عايد</span></div>
+      </div>
+    </a>
+    <div style="display:flex;gap:8px">
+      <a href="level-test.html" class="btn btn-ghost btn-sm">🔄 إعادة الاختبار</a>
+      <a href="register.html" class="btn btn-primary btn-sm">✍️ التسجيل</a>
+    </div>
+  </div>
+</nav>
+
+<div style="padding-top:70px">
+<div class="container results-page">
+
+  <!-- رسالة الخطأ إذا لم تكن هناك بيانات -->
+  <div id="no-data-msg" class="hidden" style="text-align:center;padding:80px 20px">
+    <div style="font-size:3rem;margin-bottom:16px">🔍</div>
+    <h2 style="margin-bottom:10px">لم يتم العثور على نتائج</h2>
+    <p style="color:var(--text-muted);margin-bottom:24px">يبدو أنك لم تُكمل الاختبار بعد</p>
+    <a href="level-test.html" class="btn btn-primary btn-lg">🎯 ابدأ الاختبار الآن</a>
+  </div>
+
+  <!-- المحتوى الرئيسي للنتائج -->
+  <div id="results-content" class="hidden">
+
+    <!-- رأس النتائج -->
+    <div style="text-align:center;margin-bottom:40px" class="animate-on-scroll">
+      <div class="section-badge" style="margin:0 auto 12px">🎉 اكتمل الاختبار بنجاح!</div>
+      <h1 id="results-greeting" style="font-size:1.6rem;margin-bottom:6px"></h1>
+      <p style="color:var(--text-muted);font-size:0.9rem" id="results-subtitle"></p>
+    </div>
+
+    <!-- بطاقة الدرجة الرئيسية -->
+    <div class="grid grid-2" style="gap:24px;margin-bottom:32px">
+      <div class="card card-gold animate-on-scroll" style="text-align:center;padding:36px">
+        <div class="score-circle-wrap">
+          <svg class="score-svg" width="180" height="180" viewBox="0 0 180 180">
+            <circle class="score-track" cx="90" cy="90" r="80"/>
+            <circle class="score-fill" id="score-circle" cx="90" cy="90" r="80"/>
+          </svg>
+          <div class="score-inner">
+            <div class="score-number" id="score-display" style="color:var(--gold)">0%</div>
+            <div class="score-out" id="score-fraction"></div>
+          </div>
+        </div>
+
+        <div id="level-badge" class="section-badge" style="margin:0 auto 8px;font-size:1rem;padding:8px 20px">—</div>
+        <div style="font-size:0.82rem;color:var(--text-muted)" id="level-en-label"></div>
+      </div>
+
+      <div class="card animate-on-scroll" style="animation-delay:0.1s">
+        <h3 style="margin-bottom:20px;font-size:1rem;color:var(--gold)">📊 تحليل الأقسام</h3>
+
+        <div id="section-bars"></div>
+
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-glass)">
+          <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px">ملخص سريع:</div>
+          <div id="quick-summary" style="font-size:0.85rem;line-height:1.8;color:var(--text-silver)"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- رسالة تحفيزية مخصصة -->
+    <div id="motivation-msg" class="alert alert-warning animate-on-scroll" style="margin-bottom:28px">
+      <span style="font-size:1.2rem">💬</span>
+      <div style="font-size:0.9rem;line-height:1.8" id="motivation-text"></div>
+    </div>
+
+    <!-- تبويبات: الخطة / المراجعة -->
+    <div class="tabs no-print animate-on-scroll">
+      <button class="tab-btn active" onclick="switchTab('plan')">📅 خطتك الدراسية</button>
+      <button class="tab-btn" onclick="switchTab('review')">🔍 مراجعة الإجابات</button>
+    </div>
+
+    <!-- تبويب: الخطة الدراسية -->
+    <div class="tab-content active" id="tab-plan">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+        <div>
+          <h3 style="font-size:1.1rem;margin-bottom:4px">📅 خطتك الدراسية الأسبوعية</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted)" id="plan-meta"></p>
+        </div>
+        <button class="btn btn-outline btn-sm no-print" onclick="downloadPDF()">
+          📄 تنزيل الخطة كـ PDF
+        </button>
+      </div>
+
+      <div id="plan-container"></div>
+
+      <!-- توصيات المنهج -->
+      <div class="card card-gold" style="margin-top:20px" id="curriculum-rec">
+        <h4 style="margin-bottom:14px;color:var(--gold)">🎯 توصيات المنهج لك شخصياً</h4>
+        <div id="curriculum-list"></div>
+      </div>
+    </div>
+
+    <!-- تبويب: مراجعة الإجابات -->
+    <div class="tab-content" id="tab-review">
+      <div style="margin-bottom:20px">
+        <h3 style="font-size:1.1rem;margin-bottom:4px">🔍 مراجعة إجاباتك</h3>
+        <p style="font-size:0.82rem;color:var(--text-muted)">الأسئلة التي أخطأت فيها أو تخطيتها مع الشرح التفصيلي</p>
+      </div>
+      <div id="review-container"></div>
+    </div>
+
+    <!-- بطاقة العرض (قمع الإقناع) -->
+    <div class="offer-card animate-on-scroll" style="margin-top:40px" id="offer-section">
+      <div class="offer-discount-badge" id="offer-label">🔥 عرض خاص لنتيجتك</div>
+      <h2 style="font-size:1.6rem;margin-bottom:8px" id="offer-title">
+        حوّل خطتك إلى نجاح حقيقي
+      </h2>
+      <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.8;margin-bottom:20px;max-width:500px;margin-left:auto;margin-right:auto" id="offer-desc"></p>
+
+      <!-- العد التنازلي -->
+      <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:6px">⏳ ينتهي هذا العرض خلال:</div>
+      <div class="countdown-wrap">
+        <div class="countdown-block">
+          <span class="countdown-num" id="cd-hours">23</span>
+          <div class="countdown-label">ساعة</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-block">
+          <span class="countdown-num" id="cd-mins">59</span>
+          <div class="countdown-label">دقيقة</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-block">
+          <span class="countdown-num" id="cd-secs">59</span>
+          <div class="countdown-label">ثانية</div>
+        </div>
+      </div>
+
+      <!-- السعر -->
+      <div style="margin:20px 0">
+        <div class="offer-original" id="price-original">السعر الأصلي: 699 ريال</div>
+        <div>
+          <span class="offer-currency">ر.س </span>
+          <span class="offer-price" id="price-offer">399</span>
+        </div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-top:6px" id="price-note">
+          شامل جميع الجلسات والمواد والمتابعة
+        </div>
+      </div>
+
+      <!-- ميزات الدورة -->
+      <div id="course-features" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:24px"></div>
+
+      <a href="register.html" class="btn btn-primary btn-lg btn-pulse no-print" style="min-width:280px" id="cta-register">
+        ✍️ سجّل الآن واحجز مقعدك
+      </a>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-top:10px">
+        ✅ دفع آمن • ✅ ضمان الرضا 7 أيام • ✅ دعم مباشر
+      </div>
+    </div>
+
+    <!-- أزرار مشاركة / إعادة -->
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap" class="no-print">
+      <button class="btn btn-ghost btn-sm" onclick="shareResults()">📤 مشاركة النتيجة</button>
+      <a href="level-test.html" class="btn btn-ghost btn-sm">🔄 إعادة الاختبار</a>
+      <button class="btn btn-outline btn-sm" onclick="downloadPDF()">📄 تحميل PDF</button>
+    </div>
+
+  </div><!-- /results-content -->
+</div><!-- /container -->
+</div>
+
+<!-- المساعد العائم -->
+<div id="floating-assistant" class="no-print">
+  <button class="fab-btn" id="fab-btn" aria-label="المساعد">🎓</button>
+  <div class="fab-panel" id="fab-panel">
+    <div class="fab-panel-header">
+      <span class="icon">🤝</span>
+      <div>
+        <div class="fab-panel-title">المساعد الرسمي</div>
+        <div class="fab-panel-subtitle">خدمة تسجيل أكاديمية عايد</div>
+      </div>
+    </div>
+    <div class="fab-links">
+      <a href="register.html" class="fab-link">✍️ التسجيل في الدورة</a>
+      <a href="https://t.me/Ayed_Academy_2026" target="_blank" rel="noopener" class="fab-link">💬 تيليجرام الأكاديمية</a>
+      <a href="faq.html" class="fab-link">❓ الأسئلة الشائعة</a>
+    </div>
+    <a href="register.html" class="btn btn-primary btn-sm btn-full">سجّل الآن →</a>
+  </div>
+</div>
+
+<!-- إشعارات الثقة -->
+<div id="trust-toast" class="no-print"></div>
+
+<script src="assets/js/main.js"></script>
+<script>
+'use strict';
+
+/* ====================================================
+   صفحة النتائج — معالجة وعرض
+   ==================================================== */
+
+// --- تحميل البيانات من LocalStorage ---
+const examData = Store.get('ayed_exam_data');
+
+if (!examData || !examData.results) {
+  document.getElementById('no-data-msg').classList.remove('hidden');
+  document.getElementById('page-loader').classList.add('hidden');
+} else {
+  // إخفاء رسالة الخطأ وإظهار النتائج
+  document.getElementById('results-content').classList.remove('hidden');
+  renderResults(examData);
+}
+
+// --- الدالة الرئيسية لعرض النتائج ---
+function renderResults(data) {
+  const { results, studentData } = data;
+  const { overall, level, levelEn, levelColor, sectionPcts, totalCorrect, totalQuestions, reviewItems, answeredCount } = results;
+
+  // ---- الترحيب ----
+  document.getElementById('results-greeting').textContent =
+    `أهلاً ${studentData.name}، هذه نتيجتك التفصيلية`;
+  document.getElementById('results-subtitle').textContent =
+    `أجبت على ${answeredCount} من أصل ${totalQuestions} سؤالاً — أصبت في ${totalCorrect} سؤالاً`;
+
+  // ---- دائرة النتيجة ----
+  const circle = document.getElementById('score-circle');
+  const circumference = 2 * Math.PI * 80;
+  circle.style.strokeDasharray = circumference;
+  circle.style.strokeDashoffset = circumference;
+  circle.style.stroke = levelColor;
+
+  setTimeout(() => {
+    const offset = circumference - (overall / 100) * circumference;
+    circle.style.strokeDashoffset = offset;
+  }, 300);
+
+  // العداد المتحرك للنسبة
+  const scoreEl = document.getElementById('score-display');
+  scoreEl.style.color = levelColor;
+  let currentPct = 0;
+  const counterInterval = setInterval(() => {
+    currentPct = Math.min(currentPct + 2, overall);
+    scoreEl.textContent = currentPct + '%';
+    if (currentPct >= overall) clearInterval(counterInterval);
+  }, 30);
+
+  document.getElementById('score-fraction').textContent = `${totalCorrect} / ${totalQuestions}`;
+
+  // ---- شارة المستوى ----
+  const levelBadge = document.getElementById('level-badge');
+  levelBadge.textContent = `المستوى: ${level}`;
+  levelBadge.style.background = levelColor + '20';
+  levelBadge.style.color = levelColor;
+  levelBadge.style.borderColor = levelColor + '60';
+  document.getElementById('level-en-label').textContent = levelEn;
+
+  // ---- أشرطة الأقسام ----
+  const sectionNames = {
+    reading: { name: 'الاستيعاب القرائي', icon: '📖' },
+    grammar: { name: 'التراكيب', icon: '✍️' },
+    vocabulary: { name: 'المفردات', icon: '📚' },
+    listening: { name: 'فهم المسموع', icon: '🎧' },
+  };
+
+  const barsHTML = Object.entries(sectionPcts).map(([sec, pct]) => {
+    const info = sectionNames[sec];
+    let fillClass = pct >= 70 ? 'strong' : pct >= 45 ? 'medium' : 'weak';
+    return `
+      <div class="section-analysis-bar">
+        <div class="section-name-col">${info.icon} ${info.name}</div>
+        <div class="section-bar-col">
+          <div class="skill-track">
+            <div class="skill-fill ${fillClass}" data-width="${pct}" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="section-pct-col" style="color:${pct>=70?'#22c55e':pct>=45?'#f59e0b':'#ef4444'}">${pct}%</div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('section-bars').innerHTML = barsHTML;
+
+  // تشغيل تحريك الأشرطة
+  setTimeout(() => {
+    document.querySelectorAll('.skill-fill').forEach(fill => {
+      fill.style.width = fill.dataset.width + '%';
+    });
+  }, 500);
+
+  // ---- ملخص سريع ----
+  const weakSections = Object.entries(sectionPcts).filter(([, v]) => v < 60).map(([k]) => sectionNames[k].name);
+  const strongSections = Object.entries(sectionPcts).filter(([, v]) => v >= 75).map(([k]) => sectionNames[k].name);
+  let summary = '';
+  if (strongSections.length) summary += `✅ <strong>نقاط قوة:</strong> ${strongSections.join('، ')}<br>`;
+  if (weakSections.length) summary += `⚠️ <strong>تحتاج تركيز:</strong> ${weakSections.join('، ')}`;
+  document.getElementById('quick-summary').innerHTML = summary || '📊 أداء متوازن في جميع الأقسام';
+
+  // ---- الرسالة التحفيزية ----
+  const motivationMessages = {
+    'متقدم جداً': `🌟 ممتاز يا ${studentData.name}! مستواك رفيع جداً. تحتاج فقط لمراجعة سريعة وبعض التدريبات على إدارة الوقت لتضمن أعلى درجة ممكنة في STEP.`,
+    'متقدم': `🎯 أداء رائع يا ${studentData.name}! أنت في مستوى جيد جداً. تركيزك على ${weakSections[0] || 'إدارة الوقت'} سيرفع درجتك بشكل ملحوظ.`,
+    'متوسط متقدم': `💪 أنت في المسار الصحيح يا ${studentData.name}! مع دورتنا المكثفة ستقفز للمستوى المتقدم في وقت قصير. ${weakSections.length ? `ركّز على ${weakSections.join(' و')}.` : ''}`,
+    'متوسط': `📈 مستواك يتيح لك تحقيق قفزة كبيرة يا ${studentData.name}. خطتك الدراسية ستعالج نقاط ضعفك بدقة وستتعلم تكتيكات فعالة لرفع درجتك.`,
+    'أساسي': `🚀 لا تقلق يا ${studentData.name}! بدء من نقطة محددة هو أفضل سيناريو للتطور. خطتك المخصصة ستأخذك خطوة بخطوة لبلوغ هدفك.`,
+    'مبتدئ': `🌱 كل رحلة تبدأ بخطوة يا ${studentData.name}! نحن نعرف بالضبط ما تحتاجه وكيف نوصلك لهدفك. الدورة المكثفة مصممة خصيصاً لحالات مثل حالتك.`,
+  };
+  document.getElementById('motivation-text').innerHTML =
+    motivationMessages[level] || motivationMessages['متوسط'];
+
+  // ---- الخطة الدراسية ----
+  renderStudyPlan(studentData, sectionPcts, weeklyHours(studentData.hours));
+
+  // ---- مراجعة الإجابات ----
+  renderReview(data);
+
+  // ---- بطاقة العرض ----
+  renderOfferCard(studentData, results);
+
+  // ---- العد التنازلي ----
+  startCountdown();
+}
+
+// --- حساب الساعات الأسبوعية ---
+function weeklyHours(h) {
+  const map = { '3': 3, '5': 5, '9': 9, '15': 15 };
+  return map[h] || 5;
+}
+
+// --- بناء الخطة الدراسية ---
+function renderStudyPlan(student, pcts, hours) {
+  const days = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+  const hoursPerDay = Math.max(1, Math.round(hours / 6));
+
+  // ترتيب الأقسام حسب الأولوية (الأضعف أولاً)
+  const ordered = [
+    { key: 'reading', name: 'الاستيعاب القرائي', pct: pcts.reading },
+    { key: 'grammar', name: 'التراكيب النحوية', pct: pcts.grammar },
+    { key: 'vocabulary', name: 'المفردات', pct: pcts.vocabulary },
+    { key: 'listening', name: 'فهم المسموع', pct: pcts.listening },
+  ].sort((a, b) => a.pct - b.pct);
+
+  const taskPool = {
+    reading: [
+      'تطبيق تكتيكة "اسما" على نصوص أكاديمية',
+      'تدريب على أسئلة الاستيعاب من نموذج STEP',
+      'تحليل نصوص مكثفة وتحديد الأفكار الرئيسية',
+      'تدريب على مسح النصوص (Skimming & Scanning)',
+      'حل 10 أسئلة قرائية بتوقيت',
+    ],
+    grammar: [
+      'مراجعة قواعد الأزمنة الإنجليزية المتقدمة',
+      'التدريب على توافق الفاعل والفعل',
+      'الجمل الشرطية (Conditionals) تطبيق وتدريب',
+      'المبني للمجهول (Passive Voice) تدريب مكثف',
+      'علامات الترقيم والرسملة — أسئلة STEP',
+    ],
+    vocabulary: [
+      'حفظ 20 مفردة أكاديمية جديدة مع جمل',
+      'تدريب على المترادفات والأضداد',
+      'أسئلة المفردات في سياق STEP',
+      'مراجعة المصطلحات الأكاديمية الشائعة',
+    ],
+    listening: [
+      'الاستماع لمحادثات أكاديمية باللغة الإنجليزية',
+      'تحليل التعابير الاصطلاحية في سياق الجامعة',
+      'تدريب على الإجابة عن أسئلة فهم المسموع',
+      'استيعاب المفردات الإجرائية (however, therefore...)',
+    ],
+  };
+
+  const planHTML = days.slice(0, 6).map((day, i) => {
+    const focus = ordered[i % ordered.length];
+    const nextFocus = ordered[(i + 1) % ordered.length];
+    const tasks = [];
+
+    // مهمة أساسية من القسم الرئيسي
+    const mainTask = taskPool[focus.key][i % taskPool[focus.key].length];
+    tasks.push({ icon: '📚', text: mainTask, time: `${Math.ceil(hoursPerDay * 0.5)} ساعة` });
+
+    // مهمة ثانوية
+    if (hoursPerDay >= 2) {
+      const secTask = taskPool[nextFocus.key][0];
+      tasks.push({ icon: '✍️', text: secTask, time: `${Math.floor(hoursPerDay * 0.3)} ساعة` });
+    }
+
+    // مراجعة
+    tasks.push({ icon: '🔄', text: 'مراجعة المواد السابقة وحل نموذج سريع', time: `${Math.floor(hoursPerDay * 0.2) || 30} د` });
+
+    const pctColor = focus.pct >= 70 ? '#22c55e' : focus.pct >= 45 ? '#f59e0b' : '#ef4444';
+    return `
+      <div class="plan-day-card">
+        <div class="plan-day-header">
+          <div>
+            <span class="plan-day-name">${day}</span>
+            <span style="font-size:0.78rem;color:${pctColor};margin-right:8px">— التركيز: ${focus.name} (${focus.pct}%)</span>
+          </div>
+          <div class="plan-day-hours">⏱ ${hoursPerDay} ${hoursPerDay === 1 ? 'ساعة' : 'ساعات'}</div>
+        </div>
+        ${tasks.map(t => `
+          <div class="plan-task">
+            <span class="plan-task-icon">${t.icon}</span>
+            <span style="flex:1">${t.text}</span>
+            <span style="font-size:0.76rem;color:var(--text-muted);white-space:nowrap">${t.time}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }).join('') + `
+    <div class="plan-day-card" style="background:rgba(212,168,67,0.04);border-color:var(--border-gold)">
+      <div class="plan-day-header">
+        <div class="plan-day-name">الجمعة — يوم المراجعة الشاملة</div>
+        <div class="plan-day-hours">⭐ ليس إلزامياً</div>
+      </div>
+      <div class="plan-task"><span class="plan-task-icon">📝</span><span>حل نموذج كامل من اختبار STEP (تحت ظروف حقيقية)</span></div>
+      <div class="plan-task"><span class="plan-task-icon">📊</span><span>تحليل النتائج وتحديد نقاط الضعف المتبقية</span></div>
+      <div class="plan-task"><span class="plan-task-icon">🎯</span><span>ضبط خطة الأسبوع القادم بناءً على النتائج</span></div>
+    </div>
+  `;
+
+  document.getElementById('plan-container').innerHTML = planHTML;
+  document.getElementById('plan-meta').textContent =
+    `مبنية على ${student.hours || '5'} ساعات أسبوعياً | الهدف: ${student.goal || 'رفع الدرجة'}`;
+
+  // توصيات المنهج
+  const weakSections = Object.entries(pcts).filter(([, v]) => v < 60);
+  const recHTML = weakSections.length ?
+    weakSections.map(([key]) => {
+      const recs = {
+        reading: [
+          '🧠 تطبيق عملي على تكتيكة "اسما" في كل جلسة',
+          '📰 اقرأ مقالات بالإنجليزية يومياً (BBC Learning English)',
+          '⏱ لا تتجاوز 90 ثانية لكل سؤال قرائي',
+        ],
+        grammar: [
+          '📖 راجع قواعد النحو المتقدمة (الأزمنة، الشرطية، الضمائر)',
+          '✏️ طبّق القواعد في جمل مكتوبة بيدك يومياً',
+          '🎯 ركّز على أكثر القواعد شيوعاً في STEP',
+        ],
+        vocabulary: [
+          '🗂️ استخدم بطاقات التعلم (Flashcards) للمفردات الجديدة',
+          '📚 احفظ المترادفات الأكاديمية لا المترادفات العامة',
+          '🔍 تعلّم كيف تستنتج المعنى من السياق',
+        ],
+        listening: [
+          '🎧 استمع لـ TED-Ed أو BBC Learning English يومياً',
+          '📝 دوّن ملاحظاتك أثناء الاستماع كما في الاختبار',
+          '💬 انتبه للتعابير الاصطلاحية الجامعية',
+        ],
+      };
+      return (recs[key] || []).map(r => `
+        <div class="plan-task">
+          <span class="plan-task-icon">💡</span>
+          <span>${r}</span>
+        </div>
+      `).join('');
+    }).join('') :
+    '<div class="plan-task"><span class="plan-task-icon">✅</span><span>مستواك جيد في جميع الأقسام! ركّز على إدارة الوقت والمراجعة الشاملة.</span></div>';
+
+  document.getElementById('curriculum-list').innerHTML = recHTML;
+}
+
+// --- بناء مراجعة الإجابات ---
+function renderReview(data) {
+  const { results, questions } = data;
+  const { reviewItems } = results;
+  const letters = ['A', 'B', 'C', 'D'];
+
+  if (!reviewItems || reviewItems.length === 0) {
+    document.getElementById('review-container').innerHTML = `
+      <div class="alert alert-success">
+        <span>🏆</span>
+        <div>أحسنت! أجبت بشكل صحيح على جميع الأسئلة التي أجبت عليها.</div>
+      </div>
+    `;
+    return;
+  }
+
+  const sectionNames = { reading: '📖 القرائي', grammar: '✍️ التراكيب', vocabulary: '📚 المفردات', listening: '🎧 المسموع' };
+
+  const html = reviewItems.map((item, i) => {
+    const q = questions ? questions.find(q2 => q2.id === undefined ? false : true) : null;
+    // نستخدم index للعثور على السؤال الأصلي
+    const origQ = data.questions ? data.questions[item.qIndex] : null;
+    const options = origQ ? origQ.options : [];
+
+    return `
+      <div class="review-item ${item.skipped ? 'skipped' : 'wrong'}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span class="badge ${item.skipped ? 'badge-gold' : 'badge-red'}">
+            ${item.skipped ? '⏭ تخطّي' : '❌ خطأ'}
+          </span>
+          <span style="font-size:0.76rem;color:var(--text-muted)">${sectionNames[item.section] || ''}</span>
+        </div>
+        <div class="review-question">${item.question}</div>
+        <div class="review-answers">
+          ${options.map((opt, oi) => {
+            let style = '';
+            if (oi === item.correctAnswer) style = 'color:#4ade80';
+            else if (oi === item.userAnswer) style = 'color:#f87171';
+            return `
+              <div class="review-ans-item" style="${style}">
+                <span style="width:22px;font-weight:700">${letters[oi]}.</span>
+                <span>${opt}</span>
+                ${oi === item.correctAnswer ? ' ✅' : oi === item.userAnswer ? ' ❌' : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+        ${item.explanation ? `
+          <div class="review-explanation">
+            💡 <strong>الشرح:</strong> ${item.explanation}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('review-container').innerHTML = html;
+}
+
+// --- بطاقة العرض ---
+function renderOfferCard(student, results) {
+  const { overall, level, sectionPcts } = results;
+  const weakCount = Object.values(sectionPcts).filter(v => v < 60).length;
+
+  // تسعير ديناميكي
+  let originalPrice = 699, offerPrice = 399, discount = '43%';
+  if (overall < 40) { offerPrice = 349; discount = '50%'; }
+  else if (overall >= 80) { offerPrice = 449; discount = '36%'; }
+
+  document.getElementById('price-original').textContent = `السعر الأصلي: ${originalPrice} ريال`;
+  document.getElementById('price-offer').textContent = offerPrice;
+  document.getElementById('offer-discount-badge') && (document.getElementById('offer-discount-badge').textContent = `🔥 خصم ${discount}`);
+  document.getElementById('offer-label').textContent = `🔥 خصم ${discount} — عرض خاص بنتيجتك`;
+
+  const titles = {
+    'مبتدئ': 'الدورة المكثفة الأساسية — ابنِ قاعدتك من الصفر',
+    'أساسي': 'الدورة المكثفة الأساسية — انطلق بثقة',
+    'متوسط': 'الدورة المكثفة المتقدمة — قفزة نوعية',
+    'متوسط متقدم': 'الدورة المكثفة المتقدمة — صقّل مهاراتك',
+    'متقدم': 'دورة الإتقان — وصول للدرجات العليا',
+    'متقدم جداً': 'دورة الإتقان — اضمن أعلى درجة',
+  };
+  document.getElementById('offer-title').textContent = titles[level] || 'الدورة المكثفة';
+
+  const descs = {
+    'مبتدئ': `يا ${student.name}، نتيجتك تشير إلى أنك تحتاج بناء قاعدة لغوية متينة. دورتنا مصممة خصيصاً لمن يبدأ من نقطة مشابهة وتحولهم لمتسابقين أقوياء.`,
+    'متوسط': `يا ${student.name}، أنت على بُعد قفزة واحدة من المستوى المطلوب. دورتنا ستعالج بالضبط الـ ${weakCount} أقسام التي تحتاج فيها تحسيناً.`,
+    'متقدم': `يا ${student.name}، مستواك ممتاز وبمجهود إضافي مركّز ستضمن الدرجة التي تريدها. دورتنا للمتقدمين ستصقل كل نقطة ضعف متبقية.`,
+  };
+  document.getElementById('offer-desc').textContent =
+    descs[level] || descs['متوسط'] || `يا ${student.name}، دورتنا المكثفة ستأخذك من مستواك الحالي للدرجة التي تستهدفها.`;
+
+  const features = [
+    '✅ دروس مكثفة أسبوعية',
+    '✅ نماذج STEP حقيقية',
+    '✅ متابعة شخصية',
+    '✅ دعم عبر تيليجرام',
+    '✅ شهادة إتمام',
+    '✅ ضمان الرضا 7 أيام',
+  ];
+  document.getElementById('course-features').innerHTML = features.map(f =>
+    `<span class="badge badge-gold">${f}</span>`
+  ).join('');
+
+  // تخزين بيانات التسجيل
+  Store.set('ayed_registration_data', {
+    studentData: student,
+    results: { overall, level, sectionPcts },
+    price: offerPrice,
+    originalPrice,
+  });
+
+  // رابط التسجيل
+  document.getElementById('cta-register').href = 'register.html';
+}
+
+// --- العد التنازلي ---
+function startCountdown() {
+  // مدة 24 ساعة
+  let endTime = Store.get('ayed_offer_end');
+  if (!endTime) {
+    endTime = Date.now() + 24 * 60 * 60 * 1000;
+    Store.set('ayed_offer_end', endTime);
+  }
+
+  function update() {
+    const remaining = Math.max(0, endTime - Date.now());
+    const h = Math.floor(remaining / 3600000);
+    const m = Math.floor((remaining % 3600000) / 60000);
+    const s = Math.floor((remaining % 60000) / 1000);
+    document.getElementById('cd-hours').textContent = h.toString().padStart(2, '0');
+    document.getElementById('cd-mins').textContent = m.toString().padStart(2, '0');
+    document.getElementById('cd-secs').textContent = s.toString().padStart(2, '0');
+    if (remaining > 0) requestAnimationFrame(() => setTimeout(update, 1000));
+  }
+
+  update();
+}
+
+// --- تبديل التبويبات ---
+function switchTab(id) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', (i === 0 && id === 'plan') || (i === 1 && id === 'review'));
+  });
+  document.getElementById('tab-plan').classList.toggle('active', id === 'plan');
+  document.getElementById('tab-review').classList.toggle('active', id === 'review');
+}
+
+// --- تحميل PDF ---
+function downloadPDF() {
+  const data = Store.get('ayed_exam_data');
+  if (!data) return;
+
+  const { results, studentData } = data;
+  const { overall, level, sectionPcts } = results;
+  const sectionLabels = { reading: 'الاستيعاب القرائي', grammar: 'التراكيب النحوية', vocabulary: 'المفردات', listening: 'فهم المسموع' };
+
+  const content = `
+    <!DOCTYPE html>
+    <html dir="rtl" lang="ar">
+    <head>
+      <meta charset="UTF-8">
+      <title>خطة أكاديمية عايد — ${studentData.name}</title>
+      <style>
+        body { font-family: Arial, sans-serif; direction: rtl; padding: 30px; color: #1a1a2e; }
+        h1 { color: #d4a843; border-bottom: 2px solid #d4a843; padding-bottom: 10px; }
+        h2 { color: #8b6914; margin-top: 24px; }
+        .score-big { font-size: 3rem; font-weight: 900; color: #d4a843; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+        th { background: #f5f0e0; padding: 10px; text-align: right; }
+        td { padding: 10px; border-bottom: 1px solid #ddd; }
+        .footer { margin-top: 40px; color: #888; font-size: 0.85rem; text-align: center; border-top: 1px solid #ddd; padding-top: 16px; }
+        .badge { display: inline-block; background: #f5f0e0; color: #8b6914; padding: 3px 10px; border-radius: 100px; font-size: 0.8rem; font-weight: 700; }
+      </style>
+    </head>
+    <body>
+      <h1>🎓 أكاديمية عايد الرسمية — تقرير وخطة دراسية</h1>
+      <p><strong>اسم الطالب:</strong> ${studentData.name}</p>
+      <p><strong>الهدف:</strong> ${studentData.goal || '—'}</p>
+      <p><strong>تاريخ الاختبار:</strong> ${new Date().toLocaleDateString('ar-SA')}</p>
+
+      <h2>📊 نتيجة الاختبار</h2>
+      <div class="score-big">${overall}%</div>
+      <p>المستوى: <span class="badge">${level}</span></p>
+      <p>الدرجة: ${results.totalCorrect} / ${results.totalQuestions}</p>
+
+      <h2>📈 تحليل الأقسام</h2>
+      <table>
+        <tr><th>القسم</th><th>النسبة</th><th>التقييم</th></tr>
+        ${Object.entries(sectionPcts).map(([k, v]) => `
+          <tr>
+            <td>${sectionLabels[k] || k}</td>
+            <td>${v}%</td>
+            <td>${v >= 75 ? '✅ قوي' : v >= 50 ? '⚠️ متوسط' : '❌ يحتاج تركيز'}</td>
+          </tr>
+        `).join('')}
+      </table>
+
+      <h2>📅 الخطة الأسبوعية (${studentData.hours || '5'} ساعات/أسبوع)</h2>
+      <p>هذه الخطة مخصصة لك بناءً على نتائجك. التزم بها يومياً للوصول لهدفك.</p>
+      <table>
+        <tr><th>اليوم</th><th>المحور الأساسي</th><th>الوقت المقترح</th></tr>
+        ${['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'].map((d, i) => {
+          const sec = Object.entries(sectionPcts).sort((a, b) => a[1] - b[1])[i % 4];
+          return `<tr><td>${d}</td><td>${sectionLabels[sec[0]]} (${sec[1]}%)</td><td>${Math.ceil((studentData.hours || 5) / 6)} ساعات</td></tr>`;
+        }).join('')}
+      </table>
+
+      <div class="footer">
+        تقرير مُولَّد تلقائياً من منصة أكاديمية عايد الرسمية — STEP 2026<br/>
+        للتسجيل: t.me/Ayed_Academy_2026
+      </div>
+    </body>
+    </html>
+  `;
+
+  const blob = new Blob([content], { type: 'text/html; charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `ayed-study-plan-${studentData.name.replace(/\s+/g, '-')}.html`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// --- مشاركة النتيجة ---
+function shareResults() {
+  const data = Store.get('ayed_exam_data');
+  if (!data) return;
+  const { results, studentData } = data;
+  const text = `🎓 أنهيت اختبار تحديد المستوى في أكاديمية عايد!\n📊 نتيجتي: ${results.overall}% — ${results.level}\n🎯 ابدأ اختبارك المجاني: https://t.me/Ayed_Academy_2026`;
+
+  if (navigator.share) {
+    navigator.share({ title: 'نتيجتي في STEP', text }).catch(() => {});
+  } else {
+    copyText(text, document.createElement('button'));
+    alert('تم نسخ النتيجة! شاركها مع أصدقائك.');
+  }
+}
+</script>
+</body>
+</html>

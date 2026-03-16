@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التسجيل والدفع | أكاديمية عايد — STEP 2026</title>
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    /* ---- صفحة التسجيل ---- */
+    .register-page { padding: 100px 0 80px; }
+
+    /* بطاقة الملخص الجانبية */
+    .summary-card {
+      background: linear-gradient(135deg, rgba(212,168,67,0.08), rgba(212,168,67,0.02));
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      position: sticky;
+      top: 90px;
+    }
+
+    /* خطوات التسجيل */
+    .reg-steps {
+      display: flex;
+      gap: 0;
+      margin-bottom: 32px;
+    }
+    .reg-step {
+      flex: 1;
+      text-align: center;
+      padding: 12px 8px;
+      position: relative;
+    }
+    .reg-step::after {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 0;
+      right: 50%;
+      height: 2px;
+      background: var(--border-glass);
+    }
+    .reg-step:first-child::after { display: none; }
+    .reg-step.done::after { background: var(--gold); }
+    .step-dot {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 6px;
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+    .reg-step.active .step-dot {
+      border-color: var(--gold);
+      background: rgba(212,168,67,0.12);
+      color: var(--gold);
+    }
+    .reg-step.done .step-dot {
+      border-color: #22c55e;
+      background: rgba(34,197,94,0.12);
+      color: #22c55e;
+    }
+    .step-label { font-size: 0.72rem; color: var(--text-muted); }
+    .reg-step.active .step-label, .reg-step.done .step-label { color: var(--text-silver); }
+
+    /* خيارات الدفع */
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .payment-option:hover, .payment-option.selected {
+      border-color: var(--gold);
+      background: rgba(212,168,67,0.05);
+    }
+    .payment-radio {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--border-glass);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+    .payment-option.selected .payment-radio {
+      border-color: var(--gold);
+      background: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,168,67,0.2);
+    }
+
+    /* بطاقة الحساب البنكي */
+    .bank-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin: 16px 0;
+    }
+    .bank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+    .bank-label { font-size: 0.8rem; color: var(--text-muted); min-width: 100px; }
+    .bank-value {
+      font-size: 0.9rem;
+      color: var(--text-white);
+      font-weight: 600;
+      flex: 1;
+      direction: ltr;
+      text-align: left;
+    }
+    .copy-btn {
+      background: rgba(212,168,67,0.1);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: rgba(212,168,67,0.2); }
+
+    /* رفع الإيصال */
+    .upload-zone {
+      border: 2px dashed var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      background: rgba(212,168,67,0.02);
+    }
+    .upload-zone:hover { background: rgba(212,168,67,0.06); border-color: var(--gold); }
+    .upload-zone.has-file { border-style: solid; background: rgba(34,197,94,0.06); border-color: #22c55e; }
+
+    /* رسالة النجاح */
+    #success-message {
+      text-align: center;
+      padding: 60px 24px;
+    }
+    .success-icon { font-size: 4rem; margin-bottom: 16px; }
+
+    @media (max-width: 900px) {
+      .summary-card { position: static; margin-bottom: 24px; }
+    }
+    @media (max-width: 640px) {
+      .bank-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .bank-value { direction: ltr; word-break: break-all; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- شاشة التحميل -->
+<div id="page-loader">
+  <div class="loader-logo">🎓 أكاديمية عايد</div>
+  <div class="loader-spinner"></div>
+</div>
+
+<!-- شريط التنقل -->
+<nav class="navbar" id="navbar">
+  <div style="display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1100px;margin:0 auto">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🎓</div>
+      <div><div style="font-size:0.9rem">أكاديمية <span>عايد</span></div></div>
+    </a>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a href="level-test.html" class="btn btn-ghost btn-sm">← العودة للاختبار</a>
+    </div>
+  </div>
+</nav>
+
+<div class="register-page">
+<div class="container">
+
+  <!-- رأس الصفحة -->
+  <div style="text-align:center;margin-bottom:40px" class="animate-on-scroll">
+    <div class="section-badge" style="margin:0 auto 12px">✍️ التسجيل في الدورة المكثفة</div>
+    <h1 style="font-size:1.8rem;margin-bottom:10px">خطوة واحدة تفصلك عن <span class="text-gold">هدفك</span></h1>
+    <p style="color:var(--text-muted);font-size:0.9rem">أكمل التسجيل الآن وسيتواصل معك فريق الأكاديمية خلال 24 ساعة</p>
+  </div>
+
+  <!-- مسار الخطوات -->
+  <div class="reg-steps animate-on-scroll">
+    <div class="reg-step done" id="step-1">
+      <div class="step-dot">✓</div>
+      <div class="step-label">الاختبار</div>
+    </div>
+    <div class="reg-step done" id="step-2">
+      <div class="step-dot">✓</div>
+      <div class="step-label">النتائج</div>
+    </div>
+    <div class="reg-step active" id="step-3">
+      <div class="step-dot">٣</div>
+      <div class="step-label">التسجيل</div>
+    </div>
+    <div class="reg-step" id="step-4">
+      <div class="step-dot">٤</div>
+      <div class="step-label">التأكيد</div>
+    </div>
+  </div>
+
+  <div class="grid grid-2" style="gap:32px;align-items:start">
+
+    <!-- العمود الرئيسي: النموذج -->
+    <div class="animate-on-scroll">
+
+      <!-- ملخص الطالب (يملأ تلقائياً) -->
+      <div id="student-summary-bar" class="alert alert-info" style="margin-bottom:20px;display:none">
+        <span>👤</span>
+        <div style="font-size:0.85rem;line-height:1.7" id="student-summary-text"></div>
+      </div>
+
+      <!-- نموذج التسجيل -->
+      <div class="card" id="registration-form-card">
+        <h3 style="margin-bottom:20px;font-size:1rem;color:var(--gold)">📝 بيانات التسجيل</h3>
+
+        <form id="registration-form" novalidate>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-name">الاسم الكامل *</label>
+            <input type="text" class="form-input" id="reg-name" placeholder="اسمك الكامل" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-phone">رقم الجوال *</label>
+            <input type="tel" class="form-input" id="reg-phone" placeholder="05XXXXXXXX" required dir="ltr" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-city">المدينة *</label>
+            <select class="form-select" id="reg-city" required>
+              <option value="">-- اختر مدينتك --</option>
+              <option>الرياض</option>
+              <option>جدة</option>
+              <option>مكة المكرمة</option>
+              <option>المدينة المنورة</option>
+              <option>الدمام</option>
+              <option>الأحساء</option>
+              <option>تبوك</option>
+              <option>القصيم</option>
+              <option>أبها</option>
+              <option>نجران</option>
+              <option>حائل</option>
+              <option>الجوف</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-goal">هدفك من STEP *</label>
+            <select class="form-select" id="reg-goal" required>
+              <option value="">-- اختر الهدف --</option>
+              <option>القبول الجامعي</option>
+              <option>الابتعاث الخارجي</option>
+              <option>التوظيف</option>
+              <option>الإعفاء الأكاديمي</option>
+              <option>الدراسات العليا</option>
+              <option>التطوير الذاتي</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-date">التاريخ المخطط لاختبار STEP *</label>
+            <input type="date" class="form-input" id="reg-date" required dir="ltr" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-notes">ملاحظات إضافية (اختياري)</label>
+            <textarea class="form-textarea" id="reg-notes" placeholder="أي معلومات إضافية تريد إطلاع الفريق عليها..." rows="3"></textarea>
+          </div>
+
+          <!-- خيار الدفع -->
+          <div style="margin-bottom:20px">
+            <div class="form-label" style="margin-bottom:12px">💳 طريقة الدفع *</div>
+            <div class="payment-option selected" id="pay-bank" onclick="selectPayment('bank')">
+              <div class="payment-radio" id="radio-bank"></div>
+              <div style="font-size:1.3rem">🏦</div>
+              <div>
+                <div style="font-weight:700;font-size:0.92rem">تحويل بنكي</div>
+                <div style="font-size:0.78rem;color:var(--text-muted)">مصرف الإنماء — آمن وسريع</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- بيانات الحساب البنكي -->
+          <div id="bank-details">
+            <div class="bank-card">
+              <div style="font-size:0.85rem;font-weight:700;color:var(--gold);margin-bottom:14px">
+                🏦 بيانات التحويل البنكي
+              </div>
+
+              <div class="bank-row">
+                <div class="bank-label">اسم المستفيد</div>
+                <div class="bank-value">كريتيفا جلوبال لتقنية المعلومات</div>
+              </div>
+
+              <div class="bank-row">
+                <div class="bank-label">البنك</div>
+                <div class="bank-value">مصرف الإنماء</div>
+              </div>
+
+              <div class="bank-row">
+                <div class="bank-label">رقم الحساب</div>
+                <div class="bank-value" id="account-num">68206067557000</div>
+                <button type="button" class="copy-btn" onclick="copyText('68206067557000', this)">📋 نسخ</button>
+              </div>
+
+              <div class="bank-row">
+                <div class="bank-label">رقم الآيبان</div>
+                <div class="bank-value" id="iban-num">SA0805000068206067557000</div>
+                <button type="button" class="copy-btn" onclick="copyText('SA0805000068206067557000', this)">📋 نسخ</button>
+              </div>
+
+              <div class="bank-row">
+                <div class="bank-label">المبلغ</div>
+                <div class="bank-value text-gold" id="transfer-amount" style="-webkit-text-fill-color:var(--gold)">399 ريال سعودي</div>
+              </div>
+            </div>
+
+            <!-- رفع الإيصال -->
+            <div class="form-group">
+              <label class="form-label">📎 إيصال التحويل البنكي</label>
+              <div class="upload-zone" id="upload-zone" onclick="document.getElementById('receipt-file').click()">
+                <div style="font-size:2rem;margin-bottom:8px">📄</div>
+                <div style="font-size:0.88rem;font-weight:600;color:var(--text-silver)" id="upload-label">
+                  انقر لرفع إيصال التحويل
+                </div>
+                <div style="font-size:0.76rem;color:var(--text-muted);margin-top:4px">
+                  JPG, PNG, PDF — حد أقصى 5MB
+                </div>
+              </div>
+              <input type="file" id="receipt-file" accept=".jpg,.jpeg,.png,.pdf" style="display:none" onchange="handleFileUpload(this)" />
+            </div>
+
+            <div class="alert alert-info" style="margin-bottom:16px">
+              <span>💡</span>
+              <div style="font-size:0.83rem;line-height:1.7">
+                بعد إتمام التحويل، اضغط على "تأكيد التسجيل" وسيفتح تيليجرام الأكاديمية تلقائياً 
+                مع رسالة منسقة تحتوي على جميع بياناتك. أرفق صورة الإيصال وأرسل.
+              </div>
+            </div>
+          </div>
+
+          <!-- رسالة الخطأ -->
+          <div id="reg-error" class="alert alert-warning" style="display:none;margin-bottom:16px">
+            <span>⚠️</span>
+            <span id="reg-error-msg"></span>
+          </div>
+
+          <!-- زر التأكيد -->
+          <button type="submit" class="btn btn-primary btn-full btn-lg btn-pulse" id="submit-btn">
+            💬 تأكيد التسجيل وفتح تيليجرام
+          </button>
+
+          <div style="font-size:0.78rem;color:var(--text-muted);text-align:center;margin-top:10px;line-height:1.7">
+            بالنقر على الزر تقر بموافقتك على
+            <a href="terms.html">الشروط والأحكام</a> و
+            <a href="privacy.html">سياسة الخصوصية</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- رسالة النجاح -->
+      <div id="success-message" class="hidden card card-gold">
+        <div class="success-icon">🎉</div>
+        <h2 style="margin-bottom:12px">تم تأكيد التسجيل!</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.8;margin-bottom:24px">
+          تم فتح تيليجرام مع رسالة بياناتك الكاملة. 
+          أرفق صورة إيصال التحويل البنكي وأرسل الرسالة.
+          <br/><br/>
+          سيتواصل معك فريق أكاديمية عايد خلال <strong>24 ساعة</strong> لتأكيد قبولك في الدورة.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <a href="https://t.me/Ayed_Academy_2026" target="_blank" rel="noopener" class="btn btn-primary btn-full">
+            📱 فتح تيليجرام الأكاديمية
+          </a>
+          <a href="index.html" class="btn btn-ghost btn-full">
+            العودة للرئيسية ←
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- العمود الجانبي: ملخص الطلب -->
+    <div>
+      <div class="summary-card animate-on-scroll" style="animation-delay:0.15s">
+        <h3 style="font-size:1rem;margin-bottom:18px;color:var(--gold)">📋 ملخص طلبك</h3>
+
+        <!-- معلومات النتيجة -->
+        <div id="result-summary-box">
+          <div style="text-align:center;padding:16px;background:rgba(212,168,67,0.06);border-radius:var(--radius-md);margin-bottom:16px" id="summary-score-box">
+            <div style="font-size:2rem;font-weight:900;color:var(--gold)" id="sum-score">—</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)" id="sum-level">—</div>
+          </div>
+        </div>
+
+        <!-- تفاصيل السعر -->
+        <div style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-glass);font-size:0.87rem">
+            <span style="color:var(--text-muted)">الدورة المكثفة STEP 2026</span>
+            <span id="sum-orig-price" style="text-decoration:line-through;color:var(--text-muted)">699 ر.س</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-glass);font-size:0.87rem">
+            <span style="color:#22c55e">خصم خاص بنتيجتك</span>
+            <span id="sum-discount" style="color:#22c55e">−300 ر.س</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:12px 0;font-weight:700;font-size:1rem">
+            <span>الإجمالي</span>
+            <span style="color:var(--gold)" id="sum-final-price">399 ر.س</span>
+          </div>
+        </div>
+
+        <!-- ما يشمله -->
+        <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:14px;font-weight:700">✅ ما يشمله التسجيل:</div>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:18px;font-size:0.83rem;color:var(--text-silver)">
+          <div>🎓 جميع جلسات الدورة المكثفة</div>
+          <div>📚 المواد والملاحظات الكاملة</div>
+          <div>🎯 نماذج STEP حقيقية</div>
+          <div>💬 دعم شخصي عبر تيليجرام</div>
+          <div>📜 شهادة إتمام الدورة</div>
+          <div>🔄 تحديثات مجانية للمحتوى</div>
+        </div>
+
+        <!-- ضمان -->
+        <div class="alert alert-success" style="font-size:0.82rem;line-height:1.6">
+          <span>🛡</span>
+          <div>
+            <strong>ضمان الرضا 7 أيام:</strong><br/>
+            إذا لم تكن راضياً خلال 7 أيام من بداية الدورة، نُعيد لك كامل المبلغ دون أسئلة.
+          </div>
+        </div>
+
+        <!-- تواصل مباشر -->
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-glass);text-align:center">
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px">لأي استفسار:</div>
+          <a href="https://t.me/Ayed_Academy_2026" target="_blank" rel="noopener" class="btn btn-outline btn-sm btn-full">
+            💬 تواصل عبر تيليجرام
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+</div><!-- /container -->
+</div><!-- /register-page -->
+
+<!-- المساعد العائم -->
+<div id="floating-assistant">
+  <button class="fab-btn" id="fab-btn" aria-label="المساعد">🎓</button>
+  <div class="fab-panel" id="fab-panel">
+    <div class="fab-panel-header">
+      <span class="icon">🤝</span>
+      <div>
+        <div class="fab-panel-title">المساعد الرسمي</div>
+        <div class="fab-panel-subtitle">خدمة تسجيل أكاديمية عايد</div>
+      </div>
+    </div>
+    <div class="fab-links">
+      <a href="https://t.me/Ayed_Academy_2026" target="_blank" rel="noopener" class="fab-link">💬 تيليجرام الأكاديمية</a>
+      <a href="faq.html" class="fab-link">❓ الأسئلة الشائعة</a>
+      <a href="refund.html" class="fab-link">🛡 سياسة الاسترداد</a>
+    </div>
+  </div>
+</div>
+
+<!-- إشعارات الثقة -->
+<div id="trust-toast"></div>
+
+<script src="assets/js/main.js"></script>
+<script>
+'use strict';
+
+/* ====================================================
+   صفحة التسجيل — منطق الدفع وإرسال تيليجرام
+   ==================================================== */
+
+// --- تحميل بيانات الطالب والنتيجة ---
+const regData = Store.get('ayed_registration_data');
+const examData = Store.get('ayed_exam_data');
+
+// تعبئة تلقائية للنموذج
+if (examData && examData.studentData) {
+  const sd = examData.studentData;
+  document.getElementById('reg-name').value = sd.name || '';
+  document.getElementById('reg-phone').value = sd.phone || '';
+  document.getElementById('reg-goal').value = sd.goal || '';
+  document.getElementById('reg-date').value = sd.examDate || '';
+
+  // شريط الملخص
+  const bar = document.getElementById('student-summary-bar');
+  const barText = document.getElementById('student-summary-text');
+  bar.style.display = 'flex';
+  barText.innerHTML = `
+    مرحباً <strong>${sd.name}</strong> — نتيجتك:
+    <strong style="color:var(--gold)">${examData.results.overall}%</strong> (${examData.results.level})
+    | الهدف: <strong>${sd.goal}</strong>
+  `;
+}
+
+// ملخص العمود الجانبي
+if (regData) {
+  const price = regData.price || 399;
+  const orig = regData.originalPrice || 699;
+  const discount = orig - price;
+
+  if (regData.results) {
+    document.getElementById('sum-score').textContent = regData.results.overall + '%';
+    document.getElementById('sum-level').textContent = 'المستوى: ' + (regData.results.level || '—');
+  }
+  document.getElementById('sum-orig-price').textContent = orig + ' ر.س';
+  document.getElementById('sum-discount').textContent = '−' + discount + ' ر.س';
+  document.getElementById('sum-final-price').textContent = price + ' ر.س';
+  document.getElementById('transfer-amount').textContent = price + ' ريال سعودي';
+}
+
+// --- اختيار طريقة الدفع ---
+function selectPayment(method) {
+  document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+  document.getElementById('pay-' + method).classList.add('selected');
+  document.getElementById('radio-' + method).style.background = 'var(--gold)';
+  document.getElementById('bank-details').style.display = method === 'bank' ? 'block' : 'none';
+}
+
+// --- رفع الإيصال ---
+let receiptFile = null;
+function handleFileUpload(input) {
+  if (input.files && input.files[0]) {
+    receiptFile = input.files[0];
+    const zone = document.getElementById('upload-zone');
+    const label = document.getElementById('upload-label');
+    zone.classList.add('has-file');
+    label.innerHTML = `✅ تم رفع: <strong>${receiptFile.name}</strong>`;
+  }
+}
+
+// --- إرسال النموذج ---
+document.getElementById('registration-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('reg-name').value.trim();
+  const phone = document.getElementById('reg-phone').value.trim();
+  const city = document.getElementById('reg-city').value;
+  const goal = document.getElementById('reg-goal').value;
+  const date = document.getElementById('reg-date').value;
+  const notes = document.getElementById('reg-notes').value.trim();
+
+  const errEl = document.getElementById('reg-error');
+  const errMsg = document.getElementById('reg-error-msg');
+
+  // التحقق
+  if (!name || name.length < 3) {
+    errEl.style.display = 'flex'; errMsg.textContent = 'يُرجى إدخال الاسم الكامل'; return;
+  }
+  if (!phone || !/^05[0-9]{8}$/.test(phone)) {
+    errEl.style.display = 'flex'; errMsg.textContent = 'رقم الجوال غير صحيح (05XXXXXXXX)'; return;
+  }
+  if (!city) {
+    errEl.style.display = 'flex'; errMsg.textContent = 'يُرجى اختيار المدينة'; return;
+  }
+  if (!goal) {
+    errEl.style.display = 'flex'; errMsg.textContent = 'يُرجى اختيار الهدف من STEP'; return;
+  }
+  if (!date) {
+    errEl.style.display = 'flex'; errMsg.textContent = 'يُرجى تحديد تاريخ الاختبار المخطط'; return;
+  }
+
+  errEl.style.display = 'none';
+
+  // جمع بيانات النتيجة
+  const examResult = examData ? examData.results : null;
+  const price = regData ? regData.price : 399;
+
+  // بناء رسالة تيليجرام
+  const sectionLabels = {
+    reading: 'الاستيعاب القرائي',
+    grammar: 'التراكيب النحوية',
+    vocabulary: 'المفردات',
+    listening: 'فهم المسموع',
+  };
+
+  const sectionLines = examResult && examResult.sectionPcts
+    ? Object.entries(examResult.sectionPcts).map(([k, v]) =>
+        `  • ${sectionLabels[k] || k}: ${v}%`
+      ).join('\n')
+    : '  — لا توجد بيانات تفصيلية —';
+
+  const message = [
+    '🎓 *طلب تسجيل جديد — أكاديمية عايد الرسمية*',
+    '━━━━━━━━━━━━━━━━━━',
+    `👤 الاسم: ${name}`,
+    `📱 الجوال: ${phone}`,
+    `🏙 المدينة: ${city}`,
+    `🎯 الهدف: ${goal}`,
+    `📅 تاريخ اختبار STEP المخطط: ${date}`,
+    notes ? `📝 ملاحظات: ${notes}` : null,
+    '━━━━━━━━━━━━━━━━━━',
+    '📊 *نتائج تحديد المستوى:*',
+    examResult ? `✅ الدرجة الكلية: ${examResult.totalCorrect}/${examResult.totalQuestions} (${examResult.overall}%)` : '  — لم يُجرِ الاختبار —',
+    examResult ? `📈 المستوى: ${examResult.level}` : null,
+    sectionLines,
+    '━━━━━━━━━━━━━━━━━━',
+    '💳 *معلومات الدفع:*',
+    `💰 المبلغ: ${price} ريال سعودي`,
+    '🏦 مصرف الإنماء',
+    '🏢 المستفيد: كريتيفا جلوبال لتقنية المعلومات',
+    '🔢 رقم الحساب: 68206067557000',
+    '📄 آيبان: SA0805000068206067557000',
+    '━━━━━━━━━━━━━━━━━━',
+    '📎 يُرجى إرفاق إيصال التحويل البنكي لإتمام التسجيل',
+  ].filter(Boolean).join('\n');
+
+  const telegramURL = `https://t.me/Ayed_Academy_2026?text=${encodeURIComponent(message)}`;
+
+  // تحديث الزر
+  const btn = document.getElementById('submit-btn');
+  btn.textContent = '⏳ جاري فتح تيليجرام...';
+  btn.disabled = true;
+
+  // فتح تيليجرام
+  window.open(telegramURL, '_blank');
+
+  // حفظ بيانات التسجيل
+  Store.set('ayed_registered', {
+    name, phone, city, goal, date,
+    registeredAt: new Date().toISOString(),
+    price,
+  });
+
+  // إظهار رسالة النجاح
+  setTimeout(() => {
+    document.getElementById('registration-form-card').classList.add('hidden');
+    document.getElementById('success-message').classList.remove('hidden');
+    document.getElementById('step-3').classList.remove('active');
+    document.getElementById('step-3').classList.add('done');
+    document.getElementById('step-4').classList.add('active');
+  }, 800);
+});
+</script>
+</body>
+</html>
